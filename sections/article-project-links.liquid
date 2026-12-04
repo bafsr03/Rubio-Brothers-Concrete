@@ -1,0 +1,167 @@
+{% comment %}
+  Project links: under a post, links to the town and service pages the post is
+  tagged with, so every project write up passes its relevance (and visitors)
+  to the pages that win leads.
+
+  Tag convention on posts:
+    town-<town>          → /pages/concrete-<town>-ut   (e.g. town-american-fork)
+    service-<page handle> → /pages/<page handle>       (e.g. service-rv-pads)
+  A link appears only once its page exists. Renders nothing when no tag
+  resolves (e.g. on a guide that has no town).
+{% endcomment %}
+
+{%- liquid
+  assign accent = section.settings.accent_color | default: '#C42A20'
+  assign town_links = ''
+  assign service_links = ''
+  for tag in article.tags
+    assign tag_lower = tag | downcase | strip
+    assign tag_prefix_town = tag_lower | slice: 0, 5
+    assign tag_prefix_service = tag_lower | slice: 0, 8
+    if tag_prefix_town == 'town-'
+      assign town_handle = tag_lower | remove_first: 'town-' | prepend: 'concrete-' | append: '-ut'
+      assign linked_page = pages[town_handle]
+      if linked_page.handle != blank
+        assign town_links = town_links | append: linked_page.url | append: '::' | append: linked_page.title | append: '||'
+      endif
+    elsif tag_prefix_service == 'service-'
+      assign service_handle = tag_lower | remove_first: 'service-'
+      assign linked_page = pages[service_handle]
+      if linked_page.handle != blank
+        assign service_links = service_links | append: linked_page.url | append: '::' | append: linked_page.title | append: '||'
+      endif
+    endif
+  endfor
+  assign all_links = service_links | append: town_links | split: '||'
+-%}
+
+{%- if all_links.size > 0 -%}
+  <div
+    class="rb-project-links section spacing-style"
+    style="
+      --rb-accent: {{ accent }};
+      {% render 'spacing-style', settings: section.settings %}
+    "
+  >
+    <div class="page-width rb-project-links__inner">
+      <p class="rb-project-links__label">{{ section.settings.label }}</p>
+      <ul class="rb-project-links__list" role="list">
+        {%- for entry in all_links -%}
+          {%- assign entry_parts = entry | split: '::' -%}
+          <li><a class="rb-project-links__link" href="{{ entry_parts[0] }}">{{ entry_parts[1] }} &rarr;</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .rb-project-links__inner {
+    max-width: var(--normal-content-width, 48rem);
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 12%, transparent);
+    background: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background));
+  }
+
+  .rb-project-links__label {
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rb-accent);
+  }
+
+  .rb-project-links__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rb-project-links__link {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .rb-project-links__link:hover { color: var(--rb-accent); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Project links",
+  "tag": "section",
+  "class": "section-wrapper",
+  "enabled_on": {
+    "templates": ["article"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Links come from the post's tags: town-<town> and service-<page handle>."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "More about this kind of job"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#C42A20"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Project links"
+    }
+  ]
+}
+{% endschema %}
