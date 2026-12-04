@@ -43,9 +43,11 @@
 
     <scroll-reveal class="rb-services__grid" data-reveal-stagger="80">
       {%- for block in section.blocks -%}
+        {%- capture card_link -%}{% render 'safe-page-link', url: block.settings.link %}{%- endcapture -%}
         {%- liquid
+          assign card_link = card_link | strip
           assign tag = 'div'
-          if block.settings.link != blank
+          if card_link != blank
             assign tag = 'a'
           endif
           # `| default:` inside image_tag's arguments ends the argument list, dropping
@@ -55,7 +57,7 @@
         <{{ tag }}
           class="rb-service-card"
           data-reveal
-          {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %}
+          {% if card_link != blank %}href="{{ card_link }}"{% endif %}
           {{ block.shopify_attributes }}
         >
           {%- if block.settings.image != blank -%}
@@ -71,7 +73,7 @@
                   class: 'rb-service-card__img'
               }}
             </div>
-          {%- else -%}
+          {%- elsif section.settings.show_placeholder -%}
             <div class="rb-service-card__media rb-service-card__media--empty">
               {{ 'collection-1' | placeholder_svg_tag: 'rb-service-card__placeholder' }}
             </div>
@@ -83,7 +85,7 @@
             {%- if block.settings.text != blank -%}
               <p class="rb-service-card__text">{{ block.settings.text }}</p>
             {%- endif -%}
-            {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+            {%- if card_link != blank and block.settings.link_label != blank -%}
               <span class="rb-service-card__link">{{ block.settings.link_label }} &rarr;</span>
             {%- endif -%}
           </div>
@@ -214,6 +216,13 @@
       "id": "intro",
       "label": "Intro",
       "default": "From driveways to stamped patios, we handle every step — tear-out, excavation, forming, pouring and finishing."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_placeholder",
+      "label": "Show a placeholder when a card has no photo",
+      "info": "Turn off on pages where some services have no job photo yet; those cards then show text only.",
+      "default": true
     },
     {
       "type": "color",

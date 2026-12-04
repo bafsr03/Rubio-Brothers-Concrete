@@ -6,6 +6,8 @@
 
   Towns without a page of their own can still be listed as plain chips, so the
   full service area reads honestly without inventing thin pages for every name.
+  Cards and chips link only once their page exists (snippets/safe-page-link.liquid),
+  so a template can list a town before its page is created.
 {% endcomment %}
 
 <script
@@ -42,9 +44,11 @@
     {%- if section.blocks.size > 0 -%}
       <scroll-reveal class="rb-areas__grid" data-reveal-stagger="60">
         {%- for block in section.blocks -%}
+          {%- capture card_link -%}{% render 'safe-page-link', url: block.settings.link %}{%- endcapture -%}
           {%- liquid
+            assign card_link = card_link | strip
             assign tag = 'div'
-            if block.settings.link != blank
+            if card_link != blank
               assign tag = 'a'
             endif
             assign image_alt = block.settings.image_alt | default: block.settings.title
@@ -52,7 +56,7 @@
           <{{ tag }}
             class="rb-area-card"
             data-reveal
-            {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %}
+            {% if card_link != blank %}href="{{ card_link }}"{% endif %}
             {{ block.shopify_attributes }}
           >
             {%- if block.settings.image != blank -%}
@@ -76,7 +80,7 @@
               {%- if block.settings.text != blank -%}
                 <p class="rb-area-card__text">{{ block.settings.text }}</p>
               {%- endif -%}
-              {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+              {%- if card_link != blank and block.settings.link_label != blank -%}
                 <span class="rb-area-card__cta">{{ block.settings.link_label }}</span>
               {%- endif -%}
             </div>
@@ -91,7 +95,16 @@
           <span class="rb-areas__more-label">{{ section.settings.other_areas_label }}</span>
         {%- endif -%}
         {%- for area in extra_areas -%}
-          <span class="rb-areas__chip">{{ area | strip }}</span>
+          {%- liquid
+            assign area_name = area | strip
+            assign area_handle = area_name | handleize | prepend: 'concrete-' | append: '-ut'
+            assign area_page = pages[area_handle]
+          -%}
+          {%- if area_page.handle != blank -%}
+            <a class="rb-areas__chip rb-areas__chip--link" href="{{ area_page.url }}">{{ area_name }}</a>
+          {%- else -%}
+            <span class="rb-areas__chip">{{ area_name }}</span>
+          {%- endif -%}
         {%- endfor -%}
       </p>
     {%- endif -%}
@@ -173,6 +186,13 @@
     border-radius: 999px;
     background: color-mix(in srgb, var(--color-foreground) 8%, var(--color-background));
   }
+  .rb-areas__chip--link {
+    color: inherit;
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rb-accent, #C42A20) 45%, transparent);
+  }
+  .rb-areas__chip--link:hover,
+  .rb-areas__chip--link:focus-visible { color: var(--rb-accent, #C42A20); }
 
   @media (prefers-reduced-motion: reduce) {
     .rb-area-card, .rb-area-card__img { transition: none; }
@@ -200,7 +220,7 @@
     },
     { "type": "textarea", "id": "intro", "label": "Intro", "default": "We're based in Pleasant Grove and pour across northern Utah County. Pick your town to see the work we've done nearby." },
     { "type": "text", "id": "other_areas_label", "label": "Label before the extra towns", "default": "Also serving:" },
-    { "type": "text", "id": "other_areas", "label": "Other towns (comma separated)", "info": "Listed as plain text, with no page of their own." },
+    { "type": "text", "id": "other_areas", "label": "Other towns (comma separated)", "info": "A town links to its page once a page with the handle concrete-<town>-ut exists; otherwise it is plain text." },
     { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#C42A20" },
     { "type": "color", "id": "background_color", "label": "t:settings.background_color", "placeholder": "t:settings.default" },
     { "type": "header", "content": "t:content.padding" },
