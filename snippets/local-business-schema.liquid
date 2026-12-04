@@ -34,6 +34,8 @@
   "name": {{ biz_name | json }},
   "alternateName": "Rubio Brothers Construction",
   "url": {{ request.origin | json }},
+  {%- capture maps_url -%}{% render 'google-reviews-url' %}{%- endcapture -%}
+  "hasMap": {{ maps_url | strip | json }},
   {% if settings.logo != blank %}"logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},{% endif %}
   {% if biz_image != blank %}"image": {{ biz_image | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}
   {% if biz_phone != blank %}"telephone": {{ biz_phone | json }},{% endif %}
@@ -70,7 +72,7 @@
     "@type": "OfferCatalog",
     "name": "Concrete services",
     "itemListElement": [
-      {% assign svc_list = "Concrete driveways|concrete-driveways,RV pads|rv-pads,Concrete patios|concrete-patios,Stamped concrete patios|stamped-concrete-patios,Decorative concrete patios|decorative-concrete-patios,Concrete walkways|concrete-walkways,Hot tub pads|hot-tub-pads,Shed pads|shed-pads,Retaining walls|retaining-walls,Sport courts|sport-courts,Concrete tear-out and replacement|,Excavation and site prep|" | split: ',' %}
+      {% assign svc_list = "Concrete driveways|concrete-driveways,RV pads|rv-pads,Concrete patios|concrete-patios,Stamped concrete patios|stamped-concrete-patios,Decorative concrete patios|decorative-concrete-patios,Concrete walkways|concrete-walkways,Hot tub pads|hot-tub-pads,Shed pads|shed-pads,Retaining walls|retaining-walls,Sport courts|sport-courts,Concrete steps and stairs|concrete-steps,Foundations footings and slabs|concrete-foundations,Concrete repair|concrete-repair,Concrete sealing|concrete-sealing,Commercial concrete and curb and gutter|commercial-concrete,Concrete tear-out and replacement|,Excavation and site prep|" | split: ',' %}
       {% for entry in svc_list %}
       {% assign svc_parts = entry | split: '|' %}
       {% assign svc_handle = svc_parts[1] | default: '' %}
@@ -112,8 +114,15 @@
     "Concrete patios",
     "RV pads",
     "Stamped concrete",
+    "Decorative concrete",
+    "Concrete steps and stairs",
+    "Concrete foundations and footings",
+    "Concrete repair",
+    "Concrete sealing",
+    "Curb and gutter",
     "Concrete tear-out and replacement",
     "Excavation and site prep"
-  ]
+  ],
+  "knowsLanguage": ["en", "es"]
 }
 </script>

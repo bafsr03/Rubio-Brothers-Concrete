@@ -29,7 +29,7 @@
   assign default_title = default_title | strip
   assign default_description = default_description | strip
   if default_title != blank
-    if page_title == blank or page_title == shop.name or page_title == page.title
+    if page_title == blank or page_title == shop.name or page_title == page.title or page_title == blog.title
       assign seo_title = default_title
     endif
   endif
@@ -56,7 +56,7 @@
 
 <meta
   property="og:locale"
-  content="en_US"
+  content="{% if template.suffix == 'concreto-en-utah-county' %}es_US{% else %}en_US{% endif %}"
 >
 <meta
   property="og:site_name"
@@ -144,12 +144,16 @@
 </title>
 
 {%- comment -%}
-  A service business with no catalog: keep collection listings and empty blogs
-  out of search. The blog rule lifts itself once a post is published.
+  A service business with no catalog: keep collection listings, empty blogs and
+  blog tag listings out of search. The empty-blog rule lifts itself once a post
+  is published.
 {%- endcomment -%}
 {%- if request.page_type == 'collection' or request.page_type == 'list-collections' -%}
   <meta name="robots" content="noindex, follow">
 {%- elsif request.page_type == 'blog' and blog.articles_count == 0 -%}
+  <meta name="robots" content="noindex, follow">
+{%- elsif request.page_type == 'blog' and current_tags -%}
+  {%- comment -%} Tag listings (/blogs/projects/tagged/town-lehi) repeat posts already listed elsewhere. {%- endcomment -%}
   <meta name="robots" content="noindex, follow">
 {%- endif %}
 
