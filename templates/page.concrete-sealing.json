@@ -1,0 +1,442 @@
+{
+  "sections": {
+    "schema": {
+      "type": "service-schema",
+      "settings": {
+        "service_name": "Concrete Sealing",
+        "service_type": "Concrete sealing and protection",
+        "service_description": "Sealing of concrete driveways, patios, walkways and stamped concrete in Utah County to protect against freeze thaw damage, de-icing salt, oil and stains."
+      }
+    },
+    "hero": {
+      "type": "site-hero",
+      "settings": {
+        "eyebrow": "Pleasant Grove, UT · Serving all of Utah County",
+        "heading": "Concrete Sealing in Utah County",
+        "subheading": "Protect driveways, patios and stamped concrete from freeze thaw, road salt and stains. Sealed concrete lasts longer and is easier to keep clean.",
+        "button_label": "Get a free sealing estimate",
+        "button_link": "/pages/estimate",
+        "phone_label": "Call (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "trust_chips": "Free estimates\nNew and existing concrete\nStamped & colored finishes",
+        "accent_color": "#C42A20",
+        "text_color": "#ffffff",
+        "overlay_opacity": 55,
+        "min_height": 78
+      }
+    },
+    "services": {
+      "type": "services-grid",
+      "settings": {
+        "eyebrow": "Concrete sealing",
+        "heading": "What We Seal",
+        "intro": "Sealer is a thin, clear layer that keeps water, salt and oil from soaking into concrete. Through a Utah winter, that is the difference between a surface that holds up and one that flakes.",
+        "heading_level": "h2",
+        "show_placeholder": false,
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "s1": {
+          "type": "service",
+          "settings": {
+            "title": "Driveways",
+            "text": "Protection against de-icing salt, oil drips and the freeze thaw cycle.",
+            "link_label": "Get a quote",
+            "link": "#quote"
+          }
+        },
+        "s2": {
+          "type": "service",
+          "settings": {
+            "title": "Stamped & colored concrete",
+            "text": "Sealing brings back the color and keeps the pattern from wearing in busy spots.",
+            "link_label": "Get a quote",
+            "link": "#quote"
+          }
+        },
+        "s3": {
+          "type": "service",
+          "settings": {
+            "title": "Patios",
+            "text": "A sealed patio sheds water, resists stains and is easier to keep clean.",
+            "link_label": "Get a quote",
+            "link": "#quote"
+          }
+        },
+        "s4": {
+          "type": "service",
+          "settings": {
+            "title": "Walkways & steps",
+            "text": "Less salt damage on the paths you shovel and treat every winter.",
+            "link_label": "Get a quote",
+            "link": "#quote"
+          }
+        },
+        "s5": {
+          "type": "service",
+          "settings": {
+            "title": "New concrete",
+            "text": "Sealed once the new slab is ready, so it starts out protected.",
+            "link_label": "Get a quote",
+            "link": "#quote"
+          }
+        },
+        "s6": {
+          "type": "service",
+          "settings": {
+            "title": "Prep before sealing",
+            "text": "The surface is cleaned and dried first so the sealer bonds properly.",
+            "link_label": "Get a quote",
+            "link": "#quote"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "process": {
+      "type": "process-steps",
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "How Sealing Works",
+        "intro": "A clear, no-surprises process so you always know what happens next.",
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "p1": {
+          "type": "step",
+          "settings": {
+            "title": "Free estimate",
+            "text": "We look at the concrete, how it is used and what it is exposed to."
+          }
+        },
+        "p2": {
+          "type": "step",
+          "settings": {
+            "title": "Clean & prep",
+            "text": "Dirt and loose material come off, and any cracks are dealt with first."
+          }
+        },
+        "p3": {
+          "type": "step",
+          "settings": {
+            "title": "Seal",
+            "text": "Sealer goes on evenly in dry weather, when the concrete is ready for it."
+          }
+        },
+        "p4": {
+          "type": "step",
+          "settings": {
+            "title": "Cure & care tips",
+            "text": "We tell you when you can walk and drive on it and when it will need sealing again."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    "reviews": {
+      "type": "google-reviews",
+      "settings": {
+        "language": "en",
+        "eyebrow": "Google reviews",
+        "heading": "What Utah County homeowners say",
+        "intro": "",
+        "match": "sealing,seal,concrete-sealing",
+        "limit": 3,
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Concrete sealing: common questions",
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "How often should concrete be sealed in Utah?",
+            "answer": "<p>Every few years is typical for driveways and patios, and sooner for areas that get a lot of salt or traffic. When water soaks in instead of beading up, it is time. We can tell you at the estimate.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "When can new concrete be sealed?",
+            "answer": "<p>Many sealers go on after the concrete has cured for about a month, and some are made to go on right after the pour. We pick the right one for your slab and tell you when it is ready.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "What is the best time of year to seal?",
+            "answer": "<p>Dry weather above freezing, so late spring through early fall in Utah County. Sealing before winter gives the most protection against salt and freeze thaw.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "Does sealing stop cracks?",
+            "answer": "<p>No sealer stops a crack caused by settling or a weak base, but it slows the water and salt damage that make small cracks and surface flaking worse. If cracks are already there, see <a href=\"/pages/concrete-repair\">concrete repair</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    },
+    "projects": {
+      "type": "related-projects",
+      "settings": {
+        "blog_handle": "projects",
+        "filter_tag": "service-concrete-sealing",
+        "limit": 3,
+        "eyebrow": "Recent projects",
+        "heading": "Recent jobs like this one",
+        "intro": "",
+        "card_label": "See the project",
+        "button_label": "All projects",
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "areas": {
+      "type": "service-areas",
+      "settings": {
+        "eyebrow": "Where we pour",
+        "heading": "Where we seal concrete",
+        "heading_level": "h2",
+        "intro": "One crew from Pleasant Grove, across northern Utah County. Pick your town to see jobs we have done nearby.",
+        "other_areas_label": "Also serving:",
+        "other_areas": "Lindon, Cedar Hills, Saratoga Springs",
+        "accent_color": "#C42A20",
+        "background_color": "#f5f4f2",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "a1": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-sport-court-pad-pickleball-alpine-ut.jpg",
+            "image_alt": "Concrete sport court pad in Alpine, UT",
+            "title": "Alpine, UT",
+            "text": "Sloped bench lots, long driveways and sport court pads.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-alpine-ut"
+          }
+        },
+        "a2": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-curved-american-fork-ut.jpg",
+            "image_alt": "Curved concrete driveway in American Fork, UT",
+            "title": "American Fork, UT",
+            "text": "Curved driveways, covered patios and backyard slabs.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-american-fork-ut"
+          }
+        },
+        "a3": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-broom-finish-highland-ut.jpg",
+            "image_alt": "Concrete driveway in Highland, UT",
+            "title": "Highland, UT",
+            "text": "Long driveways, RV pads and tear-out replacements.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-highland-ut"
+          }
+        },
+        "a4": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stained-concrete-patio-checkerboard-lehi-ut.jpg",
+            "image_alt": "Stained checkerboard concrete patio in Lehi, UT",
+            "title": "Lehi, UT",
+            "text": "Backyard patios, walkways and decorative concrete.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-lehi-ut"
+          }
+        },
+        "a5": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-patio-ashlar-slate-orem-ut.jpg",
+            "image_alt": "Ashlar slate stamped concrete patio in Orem, UT",
+            "title": "Orem, UT",
+            "text": "Stamped patios, walkways, driveways and RV pads.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-orem-ut"
+          }
+        },
+        "a6": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg",
+            "image_alt": "Concrete driveway in Pleasant Grove, UT",
+            "title": "Pleasant Grove, UT",
+            "text": "Our home town: driveways, patios and everything between.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-pleasant-grove-ut"
+          }
+        },
+        "a7": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-firepit-pad-wood-plank-provo-ut.jpg",
+            "image_alt": "Wood-plank stamped concrete fire pit pad in Provo, UT",
+            "title": "Provo, UT",
+            "text": "Stamped fire pit pads, patios and driveways.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-provo-ut"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7"
+      ]
+    },
+    "related": {
+      "type": "services-grid",
+      "settings": {
+        "eyebrow": "More from Rubio Brothers",
+        "heading": "Related concrete work we do in Utah County",
+        "intro": "One family crew handles every part of the job, so you are not chasing three contractors for one project.",
+        "heading_level": "h2",
+        "show_placeholder": false,
+        "accent_color": "#C42A20",
+        "background_color": "#f5f4f2"
+      },
+      "blocks": {
+        "r1": {
+          "type": "service",
+          "settings": {
+            "title": "Stamped patios",
+            "text": "Ashlar slate, cobblestone, brick and wood-plank patterns stamped by hand.",
+            "link_label": "View service",
+            "link": "/pages/stamped-concrete-patios",
+            "image": "shopify://shop_images/stamped-concrete-patio-ashlar-slate-orem-ut.jpg"
+          }
+        },
+        "r2": {
+          "type": "service",
+          "settings": {
+            "title": "Driveways",
+            "text": "New driveways, extensions and full tear-out replacements.",
+            "link_label": "View service",
+            "link": "/pages/concrete-driveways",
+            "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg"
+          }
+        },
+        "r3": {
+          "type": "service",
+          "settings": {
+            "title": "Concrete repair",
+            "text": "Cracked, sunken or flaking concrete repaired where it can be saved.",
+            "link_label": "View service",
+            "link": "/pages/concrete-repair"
+          }
+        },
+        "r4": {
+          "type": "service",
+          "settings": {
+            "title": "Decorative concrete",
+            "text": "Stains, colors and patterns poured into the slab itself.",
+            "link_label": "View service",
+            "link": "/pages/decorative-concrete-patios",
+            "image": "shopify://shop_images/decorative-concrete-patio-diamond-pattern-stained-utah-county.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "quote": {
+      "type": "contact-info",
+      "settings": {
+        "layout": "form_only",
+        "anchor_id": "quote",
+        "language": "en",
+        "eyebrow": "Free estimate",
+        "heading": "Get a free sealing quote",
+        "heading_level": "h2",
+        "intro": "Send a few details and we will call you back. We usually reply within 24 hours, and photos help: text them to (385) 210-5983.",
+        "call_label": "Call (385) 210-5983",
+        "text_label": "Text us photos",
+        "form_heading": "Tell us about your project",
+        "show_project": true,
+        "project_preselect": "Repair or sealing",
+        "message_placeholder": "What are you planning? Size, timing and town help us quote faster.",
+        "submit_label": "Get my free quote",
+        "form_microcopy": "No spam. We only use your details to answer you.",
+        "form_context": "Concrete sealing page",
+        "success_text": "Thanks! We got your request and will call you back shortly.",
+        "show_map": false,
+        "accent_color": "#C42A20",
+        "background_color": "#f5f4f2",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "eyebrow": "Free, no-pressure quotes",
+        "heading": "Get a free sealing estimate",
+        "text": "Tell us what needs protecting and we will price it after a quick look, at no cost.",
+        "button_label": "Get a free estimate",
+        "button_link": "/pages/estimate",
+        "phone_label": "Call (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "accent_color": "#C42A20",
+        "background_color": "#ffffff",
+        "text_color": "#1a1a1a"
+      }
+    }
+  },
+  "order": [
+    "schema",
+    "hero",
+    "services",
+    "process",
+    "reviews",
+    "faq",
+    "projects",
+    "areas",
+    "related",
+    "quote",
+    "cta"
+  ]
+}

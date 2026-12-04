@@ -1,0 +1,313 @@
+{
+  "sections": {
+    "hero": {
+      "type": "site-hero",
+      "settings": {
+        "eyebrow": "Pleasant Grove, UT · Todo Utah County",
+        "heading": "Contratista de concreto en Utah County",
+        "subheading": "Entradas de autos, patios, RV pads y concreto estampado. Una empresa familiar con más de 30 años de experiencia. Hablamos español.",
+        "button_label": "Pida su presupuesto gratis",
+        "button_link": "#presupuesto",
+        "phone_label": "Llame al (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "trust_chips": "Presupuesto gratis\nHablamos español\n4.8★ en Google",
+        "accent_color": "#C42A20",
+        "text_color": "#ffffff",
+        "overlay_opacity": 55,
+        "min_height": 78,
+        "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg"
+      }
+    },
+    "services": {
+      "type": "services-grid",
+      "settings": {
+        "eyebrow": "Servicios",
+        "heading": "Trabajos de concreto que hacemos",
+        "intro": "El mismo equipo hace todo el trabajo, desde quitar el concreto viejo hasta el acabado final. Las páginas de cada servicio están en inglés.",
+        "heading_level": "h2",
+        "show_placeholder": false,
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "s1": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg",
+            "title": "Entradas de autos",
+            "text": "Entradas nuevas, ampliaciones y reemplazo completo del concreto viejo.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/concrete-driveways"
+          }
+        },
+        "s2": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-patio-broom-finish-backyard-utah-county.jpg",
+            "title": "Patios",
+            "text": "Patios de concreto nivelados, con pendiente para el agua y acabado limpio.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/concrete-patios"
+          }
+        },
+        "s3": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-patio-ashlar-slate-orem-ut.jpg",
+            "title": "Concreto estampado y decorativo",
+            "text": "Diseños de piedra, ladrillo o madera, con color y sellador.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/stamped-concrete-patios"
+          }
+        },
+        "s4": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-rv-pad-side-yard-vinyl-fence-utah-county.jpg",
+            "title": "RV pads y losas",
+            "text": "Losas gruesas y reforzadas para casas rodantes, remolques y cobertizos.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/rv-pads"
+          }
+        },
+        "s5": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-walkway-side-yard-to-garage-orem-ut.jpg",
+            "title": "Banquetas, caminos y escalones",
+            "text": "Banquetas, caminos laterales, escalones y entradas al sótano.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/concrete-walkways"
+          }
+        },
+        "s6": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-foundation-slab-pour-basement-utah-county.jpg",
+            "title": "Cimientos y losas",
+            "text": "Zapatas, cimientos, pisos de sótano y losas de garaje.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/concrete-foundations"
+          }
+        },
+        "s7": {
+          "type": "service",
+          "settings": {
+            "title": "Reparación y sellado",
+            "text": "Reparamos grietas y losas hundidas, y sellamos el concreto contra el hielo y la sal.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/concrete-repair"
+          }
+        },
+        "s8": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-sport-court-pad-pleasant-grove-ut.jpg",
+            "title": "Canchas y muros de contención",
+            "text": "Canchas deportivas en el patio y muros con drenaje para terrenos con desnivel.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/sport-courts"
+          }
+        },
+        "s9": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/curved-concrete-curb-walkway-forming-rebar-utah-county.jpg",
+            "title": "Trabajo comercial",
+            "text": "Banqueta y cuneta, aceras y losas para constructores, HOAs y negocios.",
+            "link_label": "Ver servicio (en inglés)",
+            "link": "/pages/commercial-concrete"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    "process": {
+      "type": "process-steps",
+      "settings": {
+        "eyebrow": "Paso a paso",
+        "heading": "Cómo trabajamos",
+        "intro": "Un proceso claro y sin sorpresas.",
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "p1": {
+          "type": "step",
+          "settings": {
+            "title": "Presupuesto gratis",
+            "text": "Vamos a su casa, medimos y le damos un precio exacto sin costo."
+          }
+        },
+        "p2": {
+          "type": "step",
+          "settings": {
+            "title": "Preparación",
+            "text": "Quitamos el concreto viejo, excavamos y compactamos la base."
+          }
+        },
+        "p3": {
+          "type": "step",
+          "settings": {
+            "title": "Colado y acabado",
+            "text": "Ponemos la cimbra y el refuerzo, colamos el concreto y lo terminamos a mano."
+          }
+        },
+        "p4": {
+          "type": "step",
+          "settings": {
+            "title": "Revisión final",
+            "text": "Revisamos el trabajo con usted y dejamos todo limpio."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    "reviews": {
+      "type": "google-reviews",
+      "settings": {
+        "language": "es",
+        "eyebrow": "Reseñas en Google",
+        "heading": "Lo que dicen nuestros clientes",
+        "intro": "Las reseñas están en inglés, tal como las escribieron nuestros clientes.",
+        "match": "",
+        "limit": 3,
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56,
+        "themes": "Puntuales y rápidos | Muchas reseñas mencionan un presupuesto rápido, un equipo que llega a tiempo y trabajos terminados como se acordó.\nAcabado limpio y nivelado | Los clientes destacan losas lisas y niveladas, el jardín protegido y la obra limpia al terminar.\nPrecios justos y claros | El precio se menciona seguido: presupuestos justos y sin sorpresas al empezar el trabajo.\nRespaldan su trabajo | Cuando algo necesitó arreglo, los clientes dicen que el equipo regresó y lo resolvió.",
+        "themes_note": "Resumen de nuestras reseñas en Google. Puede leerlas todas en Google."
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "Preguntas",
+        "heading": "Preguntas frecuentes",
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Cuánto cuesta una entrada de autos o un patio de concreto?",
+            "answer": "<p>Depende del tamaño, el acabado y la preparación del terreno. Puede usar nuestra <a href=\"/pages/estimate\">calculadora</a> (en inglés) para un precio aproximado, y después le damos un precio exacto con una visita gratis.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "¿En qué ciudades trabajan?",
+            "answer": "<p>En Pleasant Grove, Alpine, Highland, Lehi, American Fork, Lindon, Orem, Provo y el resto del norte de Utah County.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Hablan español?",
+            "answer": "<p>Sí. Puede llamarnos o mandarnos un mensaje de texto en español al (385) 210-5983.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Quitan el concreto viejo?",
+            "answer": "<p>Sí. Quitamos el concreto viejo, nos lo llevamos y preparamos la base antes de colar el nuevo.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Se puede colar concreto en invierno?",
+            "answer": "<p>El concreto tiene que estar arriba de cero grados mientras cura, por eso en Utah County la mayoría de los trabajos se hacen de primavera a otoño. El invierno es el mejor momento para pedir su presupuesto y apartar su lugar para la primavera.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Tienen licencia y seguro?",
+            "answer": "<p>Sí. Rubio Brothers Concrete es una empresa local, con licencia y seguro, y más de 30 años de experiencia.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ]
+    },
+    "quote": {
+      "type": "contact-info",
+      "settings": {
+        "layout": "form_only",
+        "anchor_id": "presupuesto",
+        "language": "es",
+        "eyebrow": "Presupuesto gratis",
+        "heading": "Pida su presupuesto gratis",
+        "heading_level": "h2",
+        "intro": "Mándenos sus datos y le llamamos. Normalmente respondemos en menos de 24 horas.",
+        "call_label": "Llame al (385) 210-5983",
+        "text_label": "Mándenos fotos por texto",
+        "form_heading": "Cuéntenos de su proyecto",
+        "show_project": true,
+        "project_preselect": "",
+        "message_placeholder": "¿Qué quiere hacer? El tamaño, la fecha y la ciudad nos ayudan a darle precio más rápido.",
+        "submit_label": "Pedir presupuesto gratis",
+        "form_microcopy": "Sin spam. Solo usamos sus datos para responderle.",
+        "form_context": "Página en español",
+        "success_text": "¡Gracias! Recibimos su solicitud y le llamaremos pronto.",
+        "show_map": false,
+        "accent_color": "#C42A20",
+        "background_color": "#f5f4f2",
+        "padding-block-start": 56,
+        "padding-block-end": 56,
+        "name_placeholder": "Nombre",
+        "phone_placeholder": "Teléfono",
+        "email_placeholder": "Correo electrónico",
+        "project_label": "Tipo de proyecto (opcional)",
+        "project_options": "Entrada de autos (driveway)\nRV pad\nPatio\nPatio estampado o decorativo\nBanqueta o camino\nEscalones\nLosa para jacuzzi\nLosa para cobertizo\nMuro de contención\nCancha deportiva\nCimientos o losa\nReparación o sellado\nTrabajo comercial\nOtro"
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "eyebrow": "Presupuesto gratis, sin compromiso",
+        "heading": "¿Listo para empezar? Llámenos.",
+        "text": "Le damos un precio exacto después de una visita rápida, sin costo.",
+        "button_label": "Pedir presupuesto",
+        "button_link": "#presupuesto",
+        "phone_label": "Llame al (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "accent_color": "#C42A20",
+        "background_color": "#ffffff",
+        "text_color": "#1a1a1a"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "services",
+    "process",
+    "reviews",
+    "faq",
+    "quote",
+    "cta"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "sections": {
+    "hero": {
+      "type": "site-hero",
+      "settings": {
+        "eyebrow": "Referral rewards",
+        "heading": "Refer a Friend to Rubio Brothers Concrete",
+        "subheading": "Know someone planning a driveway, patio or other concrete project? When your referral books with us, you earn $300 off your next project or a $100 gift card.",
+        "button_label": "Refer a friend",
+        "button_link": "#refer",
+        "phone_label": "Call (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "trust_chips": "Free estimates for your friend\n$300 off or a $100 gift card for you",
+        "accent_color": "#C42A20",
+        "text_color": "#ffffff",
+        "overlay_opacity": 55,
+        "min_height": 78
+      }
+    },
+    "process": {
+      "type": "process-steps",
+      "settings": {
+        "eyebrow": "Three steps",
+        "heading": "How referrals work",
+        "intro": "Most of our work comes from neighbors telling neighbors. Thank you for passing our name along.",
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "p1": {
+          "type": "step",
+          "settings": {
+            "title": "Send us their name",
+            "text": "Use the form below, or text us your friend's name and number."
+          }
+        },
+        "p2": {
+          "type": "step",
+          "settings": {
+            "title": "We give them a free estimate",
+            "text": "We reach out, measure the project and give them a free, no-pressure quote."
+          }
+        },
+        "p3": {
+          "type": "step",
+          "settings": {
+            "title": "They book, you are rewarded",
+            "text": "When your referral books with us, you earn $300 off your next project or a $100 gift card."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "quote": {
+      "type": "contact-info",
+      "settings": {
+        "layout": "form_only",
+        "anchor_id": "refer",
+        "language": "en",
+        "eyebrow": "Refer a friend",
+        "heading": "Send us your referral",
+        "heading_level": "h2",
+        "intro": "Tell us who you are and who you are referring. We will take it from there.",
+        "call_label": "Call (385) 210-5983",
+        "text_label": "Text us photos",
+        "form_heading": "Your details, then your friend's",
+        "show_project": false,
+        "project_preselect": "",
+        "message_placeholder": "Your friend's name, phone number and what they want built",
+        "submit_label": "Send my referral",
+        "form_microcopy": "No spam. We only use your details to answer you.",
+        "form_context": "Referral page",
+        "success_text": "Thanks for the referral! We will reach out to your friend soon.",
+        "show_map": false,
+        "accent_color": "#C42A20",
+        "background_color": "#f5f4f2",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Referral questions",
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Who can I refer?",
+            "answer": "<p>Anyone in Utah County who needs concrete work: neighbors, family, friends or coworkers.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "When do I get my reward?",
+            "answer": "<p>When your referral books their project with us. Call or text (385) 210-5983 with any question about a referral.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "eyebrow": "Free, no-pressure quotes",
+        "heading": "Planning a project of your own?",
+        "text": "Get a free estimate for your own driveway, patio or pad.",
+        "button_label": "Get a free estimate",
+        "button_link": "/pages/estimate",
+        "phone_label": "Call (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "accent_color": "#C42A20",
+        "background_color": "#ffffff",
+        "text_color": "#1a1a1a"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "process",
+    "quote",
+    "faq",
+    "cta"
+  ]
+}
