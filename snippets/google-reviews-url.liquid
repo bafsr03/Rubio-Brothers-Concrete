@@ -1,0 +1,10 @@
+{% doc %}
+  Prints the link to the business's Google reviews: the one saved in Theme
+  settings › Business info, or the listing's own Maps link (by CID, so it
+  always opens the right listing and never the duplicate "Construction" one).
+
+  @example
+  {%- capture reviews_url -%}{% render 'google-reviews-url' %}{%- endcapture -%}
+{% enddoc %}
+
+{{- settings.business_google_reviews_url | default: 'https://www.google.com/maps?cid=6142016695945377190' | strip -}}

@@ -2205,7 +2205,13 @@
         "type": "text",
         "id": "business_google_reviews_url",
         "label": "Google reviews link",
-        "info": "The share link of the Google Business Profile. Leave blank to use a Google Maps search for the business."
+        "info": "The share link of the Google Business Profile. Leave blank to use the listing's Google Maps link."
+      },
+      {
+        "type": "textarea",
+        "id": "business_reviews",
+        "label": "Featured Google reviews",
+        "info": "One 5 star review per line: Name | Town | tags | Quote. Copy the quote exactly as written on Google. Tags (comma separated, e.g. rv-pads,driveway) let each page lead with matching reviews. Shown by the Google reviews section on every page."
       },
       {
         "type": "text",
