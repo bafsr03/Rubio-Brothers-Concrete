@@ -1,0 +1,316 @@
+{% comment %}
+  Related projects: finished jobs from the Projects blog, filtered by tag.
+
+  Each project post is tagged with its town and service (town-lehi,
+  service-concrete-driveways). A town page sets "Tag to show" to its town tag,
+  a service page to its service tag, so one new post shows up on both pages by
+  itself: fresh, local proof on the pages that rank, with no theme edit.
+
+  Renders nothing at all when no post matches, so it is safe to place on a
+  page before any matching job has been written up.
+{% endcomment %}
+
+{%- liquid
+  assign accent = section.settings.accent_color | default: '#C42A20'
+  assign project_blog = blogs[section.settings.blog_handle]
+  assign filter_tag = section.settings.filter_tag | strip
+  assign limit = section.settings.limit | default: 3
+  assign current_article_url = ''
+  if article
+    assign current_article_url = article.url
+  endif
+
+  assign match_count = 0
+  for post in project_blog.articles
+    if post.url == current_article_url
+      continue
+    endif
+    if filter_tag == blank or post.tags contains filter_tag
+      assign match_count = match_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if match_count > 0 -%}
+  <script
+    src="{{ 'scroll-reveal.js' | asset_url }}"
+    type="module"
+    fetchpriority="low"
+  ></script>
+
+  <div
+    class="rb-projects section spacing-style"
+    style="
+      --rb-accent: {{ accent }};
+      {% if section.settings.background_color != blank %}--color-background: {{ section.settings.background_color }};{% endif %}
+      {% render 'spacing-style', settings: section.settings %}
+    "
+  >
+    <div class="page-width">
+      <div class="rb-section__head">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="rb-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="rb-section__title">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.intro != blank -%}
+          <p class="rb-section__intro">{{ section.settings.intro }}</p>
+        {%- endif -%}
+      </div>
+
+      <scroll-reveal class="rb-projects__grid" data-reveal-stagger="80">
+        {%- assign shown = 0 -%}
+        {%- for post in project_blog.articles -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- if post.url == current_article_url -%}{%- continue -%}{%- endif -%}
+          {%- unless filter_tag == blank or post.tags contains filter_tag -%}{%- continue -%}{%- endunless -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign post_alt = post.image.alt | default: post.title -%}
+          <a class="rb-project-card" href="{{ post.url }}" data-reveal>
+            {%- if post.image != blank -%}
+              <div class="rb-project-card__media">
+                {{
+                  post.image
+                  | image_url: width: 900
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+                    widths: '400, 600, 900',
+                    alt: post_alt,
+                    class: 'rb-project-card__img'
+                }}
+              </div>
+            {%- endif -%}
+            <div class="rb-project-card__body">
+              <h3 class="rb-project-card__title">{{ post.title }}</h3>
+              {%- assign post_summary = post.excerpt | default: post.content | strip_html | truncatewords: 22 -%}
+              {%- if post_summary != blank -%}
+                <p class="rb-project-card__text">{{ post_summary | strip_html }}</p>
+              {%- endif -%}
+              <span class="rb-project-card__cta">{{ section.settings.card_label }} &rarr;</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      </scroll-reveal>
+
+      {%- if section.settings.button_label != blank and project_blog.url != blank -%}
+        <p class="rb-projects__more">
+          <a class="rb-projects__btn" href="{{ project_blog.url }}">{{ section.settings.button_label }}</a>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .rb-projects {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .rb-projects__grid {
+    display: grid;
+    gap: var(--gap-lg, 1.5rem);
+    grid-template-columns: 1fr;
+  }
+
+  @media screen and (min-width: 750px) {
+    .rb-projects__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media screen and (min-width: 990px) {
+    .rb-projects__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .rb-project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--card-corner-radius, 12px);
+    background: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background));
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 10%, transparent);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .rb-project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px -22px rgb(0 0 0 / 0.55);
+  }
+
+  .rb-project-card:focus-visible {
+    outline: 3px solid var(--rb-accent);
+    outline-offset: 2px;
+  }
+
+  .rb-project-card__media { aspect-ratio: 4 / 3; overflow: hidden; }
+
+  .rb-project-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .rb-project-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.25rem 1.3rem;
+    flex: 1;
+  }
+
+  .rb-project-card__title { margin: 0; font-size: 1.1rem; }
+  .rb-project-card__text { margin: 0; opacity: 0.8; line-height: 1.5; }
+
+  .rb-project-card__cta {
+    margin-top: auto;
+    color: var(--rb-accent);
+    font-weight: 700;
+  }
+
+  .rb-projects__more { margin: var(--gap-lg, 1.5rem) 0 0; text-align: center; }
+
+  .rb-projects__btn {
+    display: inline-flex;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--button-border-radius-primary, 14px);
+    border: 2px solid currentColor;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .rb-projects__btn:hover { color: var(--rb-accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rb-project-card { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Related projects",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "blog_handle",
+      "label": "Blog handle",
+      "default": "projects"
+    },
+    {
+      "type": "text",
+      "id": "filter_tag",
+      "label": "Tag to show",
+      "info": "e.g. town-lehi or service-concrete-driveways. Leave blank for the latest posts. The section hides itself when nothing matches."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Posts to show",
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Recent projects"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Jobs we have finished nearby"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "card_label",
+      "label": "Card link label",
+      "default": "See the project"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "All projects"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#C42A20"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related projects"
+    }
+  ]
+}
+{% endschema %}

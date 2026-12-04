@@ -1,0 +1,31 @@
+{% doc %}
+  Prints a link URL only if it leads somewhere real. A link to /pages/<handle>
+  prints nothing until a page with that handle exists; any other URL prints
+  unchanged.
+
+  Templates ship before the admin can offer them for new pages, so cards that
+  point at a page created later would otherwise link into a 404 sitewide for a
+  while. Capture the output and treat blank as "no link".
+
+  @param {string} url - The link from a block setting.
+
+  @example
+  {%- capture card_link -%}{% render 'safe-page-link', url: block.settings.link %}{%- endcapture -%}
+{% enddoc %}
+
+{%- liquid
+  assign link_url = url | strip
+  if link_url == blank
+    echo ''
+  else
+    assign first_chars = link_url | slice: 0, 7
+    if first_chars == '/pages/'
+      assign link_handle = link_url | remove_first: '/pages/' | split: '?' | first | split: '#' | first
+      if pages[link_handle].handle != blank
+        echo link_url
+      endif
+    else
+      echo link_url
+    endif
+  endif
+-%}

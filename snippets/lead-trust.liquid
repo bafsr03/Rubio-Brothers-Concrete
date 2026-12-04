@@ -1,19 +1,38 @@
 {% doc %}
   Trust + fallback row shown under a lead form's submit button: Google rating,
-  contractor license (when set) and a tap-to-text link for sending job photos.
+  contractor license (when set), a tap-to-text link for sending job photos and,
+  on English pages, a link to the Spanish page once it exists.
+
+  @param {string} [lang] - "es" for Spanish copy. Defaults to English.
 
   @example
   {% render 'lead-trust' %}
+  {% render 'lead-trust', lang: 'es' %}
 {% enddoc %}
 
-{%- assign sms = settings.business_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' -%}
+{%- liquid
+  assign sms = settings.business_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
+  assign spanish_page = pages['concreto-en-utah-county']
+-%}
 
 <div class="rb-trust">
-  {% render 'google-rating' %}
+  {% render 'google-rating', lang: lang %}
   {%- if settings.business_license_number != blank -%}
-    <span class="rb-trust__license">Licensed contractor #{{ settings.business_license_number }}</span>
+    <span class="rb-trust__license">
+      {%- if lang == 'es' -%}Contratista con licencia #{%- else -%}Licensed contractor #{%- endif -%}
+      {{- settings.business_license_number -}}
+    </span>
   {%- endif -%}
   {%- if sms != blank -%}
-    <a class="rb-trust__text" href="sms:{{ sms }}">Rather text? Send photos to {{ settings.business_phone }}</a>
+    <a class="rb-trust__text" href="sms:{{ sms }}">
+      {%- if lang == 'es' -%}
+        ¿Prefiere un mensaje de texto? Mande fotos al {{ settings.business_phone }}
+      {%- else -%}
+        Rather text? Send photos to {{ settings.business_phone }}
+      {%- endif -%}
+    </a>
+  {%- endif -%}
+  {%- if lang != 'es' and spanish_page.handle != blank -%}
+    <a class="rb-trust__text" href="{{ spanish_page.url }}" lang="es">Hablamos español</a>
   {%- endif -%}
 </div>

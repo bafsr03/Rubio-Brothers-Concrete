@@ -4,12 +4,15 @@
   rounded down to the nearest ten so it never overstates. Prints nothing when
   the rating or the reviews link is blank.
 
+  @param {string} [lang] - "es" for Spanish copy. Defaults to English.
+
   @example
   {% render 'google-rating' %}
 {% enddoc %}
 
+{%- capture reviews_url -%}{% render 'google-reviews-url' %}{%- endcapture -%}
 {%- liquid
-  assign reviews_url = settings.business_google_reviews_url | default: 'https://www.google.com/maps/search/?api=1&query=Rubio+Brothers+Concrete+Pleasant+Grove+UT'
+  assign reviews_url = reviews_url | strip
   assign review_count = settings.business_review_count | plus: 0
   assign review_tens = review_count | divided_by: 10 | times: 10
 -%}
@@ -18,6 +21,10 @@
   <a class="rb-rating" href="{{ reviews_url | escape }}" target="_blank" rel="noopener" data-reviews-link>
     <span class="rb-rating__star" aria-hidden="true">★</span>
     <strong>{{ settings.business_rating }}</strong>
-    <span>from {{ review_tens }}+ Google reviews. Read them</span>
+    {%- if lang == 'es' -%}
+      <span>de {{ review_tens }}+ reseñas en Google. Léalas</span>
+    {%- else -%}
+      <span>from {{ review_tens }}+ Google reviews. Read them</span>
+    {%- endif -%}
   </a>
 {%- endif -%}

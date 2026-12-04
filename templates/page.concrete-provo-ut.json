@@ -1,0 +1,488 @@
+{
+  "sections": {
+    "schema": {
+      "type": "local-area-schema",
+      "settings": {
+        "city": "Provo",
+        "county": "Utah County",
+        "region": "UT",
+        "service_name": "Concrete Contractor in Provo, UT",
+        "service_type": "Concrete contractor",
+        "service_description": "Stamped fire pit pads, patios, driveways and RV pads for Provo homes, from a local family crew based in Pleasant Grove.",
+        "image": "shopify://shop_images/stamped-concrete-firepit-pad-wood-plank-provo-ut.jpg"
+      },
+      "blocks": {
+        "sl1": {
+          "type": "service_link",
+          "settings": {
+            "name": "Concrete driveways",
+            "link": "/pages/concrete-driveways"
+          }
+        },
+        "sl2": {
+          "type": "service_link",
+          "settings": {
+            "name": "Concrete patios",
+            "link": "/pages/concrete-patios"
+          }
+        },
+        "sl3": {
+          "type": "service_link",
+          "settings": {
+            "name": "Stamped concrete patios",
+            "link": "/pages/stamped-concrete-patios"
+          }
+        },
+        "sl4": {
+          "type": "service_link",
+          "settings": {
+            "name": "Decorative concrete",
+            "link": "/pages/decorative-concrete-patios"
+          }
+        },
+        "sl5": {
+          "type": "service_link",
+          "settings": {
+            "name": "RV pads",
+            "link": "/pages/rv-pads"
+          }
+        },
+        "sl6": {
+          "type": "service_link",
+          "settings": {
+            "name": "Concrete walkways",
+            "link": "/pages/concrete-walkways"
+          }
+        }
+      },
+      "block_order": [
+        "sl1",
+        "sl2",
+        "sl3",
+        "sl4",
+        "sl5",
+        "sl6"
+      ]
+    },
+    "hero": {
+      "type": "site-hero",
+      "settings": {
+        "eyebrow": "Serving Provo, UT · Based in Pleasant Grove",
+        "heading": "Concrete Contractor in Provo, UT",
+        "subheading": "Stamped fire pit pads, backyard patios, driveways and RV pads for Provo homes, from a local family crew.",
+        "button_label": "Get a free estimate",
+        "button_link": "/pages/estimate",
+        "phone_label": "Call (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "trust_chips": "Free estimates\nLicensed & insured\nStamped & colored finishes\nSe habla español",
+        "accent_color": "#C42A20",
+        "text_color": "#ffffff",
+        "overlay_opacity": 55,
+        "min_height": 78,
+        "image": "shopify://shop_images/stamped-concrete-firepit-pad-wood-plank-provo-ut.jpg"
+      }
+    },
+    "local": {
+      "type": "local-area",
+      "settings": {
+        "eyebrow": "Provo, UT",
+        "heading": "Backyards built around a fire pit",
+        "image": "shopify://shop_images/concrete-patio-pour-provo-ut.jpg",
+        "image_alt": "Backyard concrete patio being poured in Provo, UT",
+        "image_caption": "A backyard patio pour in Provo.",
+        "neighborhoods_title": "Neighborhoods we pour in",
+        "neighborhoods": "",
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "b1": {
+          "type": "paragraph",
+          "settings": {
+            "subheading": "A stamped pad for the fire pit",
+            "text": "<p>The round pad at the top of this page is a Provo job: a wood-plank stamp pattern poured in a circle for a fire pit. Stamped concrete gives the look of wood or stone without the upkeep. Compare finishes on our <a href=\"/pages/stamped-concrete-patios\">stamped patios</a> and <a href=\"/pages/decorative-concrete-patios\">decorative concrete</a> pages.</p>"
+          }
+        },
+        "b2": {
+          "type": "paragraph",
+          "settings": {
+            "subheading": "Plain patios and everyday flatwork",
+            "text": "<p>We also pour plain broom finish <a href=\"/pages/concrete-patios\">patios</a>, <a href=\"/pages/concrete-driveways\">driveways</a>, <a href=\"/pages/rv-pads\">RV pads</a> and <a href=\"/pages/concrete-walkways\">walkways</a> for Provo homes, from a single slab to a full backyard.</p>"
+          }
+        },
+        "b3": {
+          "type": "detail",
+          "settings": {
+            "title": "Established yards, tight access",
+            "text": "Fences, trees and sprinklers often stand in the way. We plan the route with you first and pump or wheel concrete in when a truck cannot reach."
+          }
+        },
+        "b4": {
+          "type": "detail",
+          "settings": {
+            "title": "Tear-out included",
+            "text": "Old patios and driveways are broken out and hauled away as part of the job."
+          }
+        },
+        "b5": {
+          "type": "detail",
+          "settings": {
+            "title": "Free estimates in Provo",
+            "text": "Pleasant Grove is a short drive up the road, and on-site estimates are free."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "services": {
+      "type": "services-grid",
+      "settings": {
+        "eyebrow": "What we pour in Provo",
+        "heading": "Concrete services for Provo homes",
+        "intro": "Outdoor living space with the practical flatwork that goes around it.",
+        "heading_level": "h2",
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "s1": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-firepit-pad-wood-plank-provo-ut.jpg",
+            "title": "Stamped concrete",
+            "text": "Stamped and colored pads and patios that read like wood or stone.",
+            "link_label": "View service",
+            "link": "/pages/stamped-concrete-patios"
+          }
+        },
+        "s2": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-patio-pour-provo-ut.jpg",
+            "title": "Patios",
+            "text": "Backyard slabs poured level, sloped to drain and finished clean.",
+            "link_label": "View service",
+            "link": "/pages/concrete-patios"
+          }
+        },
+        "s3": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg",
+            "title": "Driveways",
+            "text": "New driveways, extensions and full tear-out replacements.",
+            "link_label": "View service",
+            "link": "/pages/concrete-driveways"
+          }
+        },
+        "s4": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-rv-pad-side-yard-vinyl-fence-utah-county.jpg",
+            "title": "RV pads",
+            "text": "Reinforced pads sized and thickened for your rig.",
+            "link_label": "View service",
+            "link": "/pages/rv-pads"
+          }
+        },
+        "s5": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-walkway-front-yard-finishing-utah-county.jpg",
+            "title": "Walkways",
+            "text": "Sidewalks, side-yard paths and front entries, poured trip-free.",
+            "link_label": "View service",
+            "link": "/pages/concrete-walkways"
+          }
+        },
+        "s6": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/decorative-concrete-patio-diamond-pattern-stained-utah-county.jpg",
+            "title": "Decorative concrete",
+            "text": "Stains, colors and patterns poured into the slab itself.",
+            "link_label": "View service",
+            "link": "/pages/decorative-concrete-patios"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "gallery": {
+      "type": "project-gallery",
+      "settings": {
+        "eyebrow": "Our work",
+        "heading": "Recent work in Provo",
+        "intro": "Photos from our Provo jobs, with no stock photos. See the full gallery for more.",
+        "button_label": "See the full gallery",
+        "button_link": "/pages/gallery",
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "g1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-firepit-pad-wood-plank-provo-ut.jpg",
+            "category": "Stamped",
+            "caption": "Stamped fire pit pad, Provo",
+            "alt": "Round wood-plank stamped concrete fire pit pad in Provo, UT",
+            "city": "Provo"
+          }
+        },
+        "g2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/concrete-patio-pour-provo-ut.jpg",
+            "category": "Patio",
+            "caption": "Backyard patio pour, Provo",
+            "alt": "Backyard concrete patio being poured in Provo, UT",
+            "city": "Provo"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2"
+      ]
+    },
+    "reviews": {
+      "type": "google-reviews",
+      "settings": {
+        "language": "en",
+        "eyebrow": "Google reviews",
+        "heading": "What homeowners near Provo say",
+        "intro": "",
+        "match": "provo",
+        "limit": 3,
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Concrete in Provo: common questions",
+        "accent_color": "#C42A20"
+      },
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Do you pour concrete in Provo?",
+            "answer": "<p>Yes. We are based in Pleasant Grove, a short drive up the road, and on-site estimates in Provo are free.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "Can you stamp a round pad for a fire pit?",
+            "answer": "<p>Yes. Pads can be formed in a circle or almost any shape, then stamped and colored. The wood-plank fire pit pad at the top of this page is a Provo job. See <a href=\"/pages/stamped-concrete-patios\">stamped patios</a>.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "Can you pour an RV pad beside my house?",
+            "answer": "<p>Often, yes. We check width, access and drainage on site, then spec the thickness for your rig. See <a href=\"/pages/rv-pads\">RV pads</a>.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "How soon can you start?",
+            "answer": "<p>Spring and fall book out fastest. Get a free estimate now and we will give you a realistic start window.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    },
+    "projects": {
+      "type": "related-projects",
+      "settings": {
+        "blog_handle": "projects",
+        "filter_tag": "town-provo",
+        "limit": 3,
+        "eyebrow": "Recent projects",
+        "heading": "Recent projects in Provo",
+        "intro": "",
+        "card_label": "See the project",
+        "button_label": "All projects",
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "areas": {
+      "type": "service-areas",
+      "settings": {
+        "eyebrow": "Where we pour",
+        "heading": "Other towns we pour in",
+        "heading_level": "h2",
+        "intro": "Same crew, same standard, across northern Utah County.",
+        "other_areas_label": "Also serving:",
+        "other_areas": "Lindon, Cedar Hills, Saratoga Springs",
+        "accent_color": "#C42A20",
+        "background_color": "#f5f4f2",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "a1": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-sport-court-pad-pickleball-alpine-ut.jpg",
+            "image_alt": "Concrete sport court pad in Alpine, UT",
+            "title": "Alpine, UT",
+            "text": "Sloped bench lots, long driveways and sport court pads.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-alpine-ut"
+          }
+        },
+        "a2": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-curved-american-fork-ut.jpg",
+            "image_alt": "Curved concrete driveway in American Fork, UT",
+            "title": "American Fork, UT",
+            "text": "Curved driveways, covered patios and backyard slabs.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-american-fork-ut"
+          }
+        },
+        "a3": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-broom-finish-highland-ut.jpg",
+            "image_alt": "Concrete driveway in Highland, UT",
+            "title": "Highland, UT",
+            "text": "Long driveways, RV pads and tear-out replacements.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-highland-ut"
+          }
+        },
+        "a4": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stained-concrete-patio-checkerboard-lehi-ut.jpg",
+            "image_alt": "Stained checkerboard concrete patio in Lehi, UT",
+            "title": "Lehi, UT",
+            "text": "Backyard patios, walkways and decorative concrete.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-lehi-ut"
+          }
+        },
+        "a5": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-patio-ashlar-slate-orem-ut.jpg",
+            "image_alt": "Ashlar slate stamped concrete patio in Orem, UT",
+            "title": "Orem, UT",
+            "text": "Stamped patios, walkways, driveways and RV pads.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-orem-ut"
+          }
+        },
+        "a6": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg",
+            "image_alt": "Concrete driveway in Pleasant Grove, UT",
+            "title": "Pleasant Grove, UT",
+            "text": "Our home town: driveways, patios and everything between.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-pleasant-grove-ut"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6"
+      ]
+    },
+    "quote": {
+      "type": "contact-info",
+      "settings": {
+        "layout": "form_only",
+        "anchor_id": "quote",
+        "language": "en",
+        "eyebrow": "Free estimate",
+        "heading": "Get a free estimate in Provo",
+        "heading_level": "h2",
+        "intro": "Send a few details and we will call you back. We usually reply within 24 hours, and photos help: text them to (385) 210-5983.",
+        "call_label": "Call (385) 210-5983",
+        "text_label": "Text us photos",
+        "form_heading": "Tell us about your project",
+        "show_project": true,
+        "project_preselect": "",
+        "message_placeholder": "What are you planning? Size, timing and town help us quote faster.",
+        "submit_label": "Get my free quote",
+        "form_microcopy": "No spam. We only use your details to answer you.",
+        "form_context": "Provo page",
+        "success_text": "Thanks! We got your request and will call you back shortly.",
+        "show_map": false,
+        "accent_color": "#C42A20",
+        "background_color": "#f5f4f2",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "eyebrow": "Free, no-pressure quotes",
+        "heading": "Get a free estimate in Provo",
+        "text": "Tell us what you want the yard to look like and we will measure it and price it for free.",
+        "button_label": "Get a free estimate",
+        "button_link": "/pages/estimate",
+        "phone_label": "Call (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "accent_color": "#C42A20",
+        "background_color": "#ffffff",
+        "text_color": "#1a1a1a"
+      }
+    }
+  },
+  "order": [
+    "schema",
+    "hero",
+    "local",
+    "services",
+    "gallery",
+    "reviews",
+    "faq",
+    "projects",
+    "areas",
+    "quote",
+    "cta"
+  ]
+}

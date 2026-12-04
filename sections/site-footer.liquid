@@ -102,7 +102,7 @@
             404 during that window, and each service appears by itself as it is
             created. Nothing to undo here later.
           {%- endcomment -%}
-          {%- assign footer_services = 'concrete-driveways|Driveways,rv-pads|RV Pads,concrete-patios|Patios,stamped-concrete-patios|Stamped Patios,decorative-concrete-patios|Decorative Patios,concrete-walkways|Walkways,hot-tub-pads|Hot Tub Pads,shed-pads|Shed Pads,retaining-walls|Retaining Walls,sport-courts|Sport Courts' | split: ',' -%}
+          {%- assign footer_services = 'concrete-driveways|Driveways,rv-pads|RV Pads,concrete-patios|Patios,stamped-concrete-patios|Stamped Patios,decorative-concrete-patios|Decorative Patios,concrete-walkways|Walkways,hot-tub-pads|Hot Tub Pads,shed-pads|Shed Pads,retaining-walls|Retaining Walls,sport-courts|Sport Courts,concrete-steps|Steps & Stairs,concrete-foundations|Foundations & Slabs,concrete-repair|Concrete Repair,concrete-sealing|Concrete Sealing,commercial-concrete|Commercial & Curb' | split: ',' -%}
           {%- for entry in footer_services -%}
             {%- assign parts = entry | split: '|' -%}
             {%- assign service_page = pages[parts[0]] -%}
@@ -119,10 +119,32 @@
       <nav class="rb-footer__col" aria-label="Company">
         <h2 class="rb-footer__heading">Company</h2>
         <ul class="rb-footer__links" role="list">
+          {%- liquid
+            assign projects_blog = blogs['projects']
+            assign guides_blog = blogs['guides']
+            assign referrals_page = pages['referrals']
+            assign spanish_page = pages['concreto-en-utah-county']
+          -%}
           <li><a href="/pages/about">About us</a></li>
           <li><a href="/pages/gallery">Project gallery</a></li>
+          {%- if projects_blog.handle != blank -%}
+            {%- if projects_blog.articles_count > 0 -%}
+              <li><a href="{{ projects_blog.url }}">Recent projects</a></li>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if guides_blog.handle != blank -%}
+            {%- if guides_blog.articles_count > 0 -%}
+              <li><a href="{{ guides_blog.url }}">Concrete guides</a></li>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if referrals_page.handle != blank -%}
+            <li><a href="{{ referrals_page.url }}">Refer a friend</a></li>
+          {%- endif -%}
           <li><a href="/pages/contact">Contact</a></li>
           <li><a href="{{ estimate_url }}">Get a quote</a></li>
+          {%- if spanish_page.handle != blank -%}
+            <li><a href="{{ spanish_page.url }}" lang="es">En español</a></li>
+          {%- endif -%}
         </ul>
         {%- if section.settings.hours != blank -%}
           <h2 class="rb-footer__heading rb-footer__heading--spaced">Hours</h2>

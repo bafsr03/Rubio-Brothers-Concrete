@@ -34,12 +34,45 @@
         "accent_color": "#C42A20"
       },
       "blocks": {
-        "st1": { "type": "stat", "settings": { "value": "30", "suffix": "+", "label": "Years of experience" } },
-        "st2": { "type": "stat", "settings": { "value": "40", "suffix": "+", "label": "Happy customers" } },
-        "st3": { "type": "stat", "settings": { "value": "4.8", "suffix": "★", "label": "Google rating" } },
-        "st4": { "type": "stat", "settings": { "value": "100", "suffix": "%", "label": "Locally owned" } }
+        "st1": {
+          "type": "stat",
+          "settings": {
+            "value": "30",
+            "suffix": "+",
+            "label": "Years of experience"
+          }
+        },
+        "st2": {
+          "type": "stat",
+          "settings": {
+            "value": "44",
+            "suffix": "",
+            "label": "Google reviews"
+          }
+        },
+        "st3": {
+          "type": "stat",
+          "settings": {
+            "value": "4.8",
+            "suffix": "★",
+            "label": "Google rating"
+          }
+        },
+        "st4": {
+          "type": "stat",
+          "settings": {
+            "value": "100",
+            "suffix": "%",
+            "label": "Locally owned"
+          }
+        }
       },
-      "block_order": ["st1", "st2", "st3", "st4"]
+      "block_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
     },
     "cta": {
       "type": "cta-band",
@@ -56,5 +89,10 @@
       }
     }
   },
-  "order": ["intro", "story", "stats", "cta"]
+  "order": [
+    "intro",
+    "story",
+    "stats",
+    "cta"
+  ]
 }

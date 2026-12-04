@@ -1,0 +1,37 @@
+{% doc %}
+  Hidden fields that tell the owner where a lead came from, straight in the
+  lead email: the first source of the visit (Google, Maps, Facebook, direct…),
+  the first page the visitor saw, and the page the form was sent from.
+
+  The values are filled in the browser by assets/lead-tracking.js from a
+  first-touch record it keeps for 30 days. They render empty here so a visitor
+  without JavaScript still gets a working form. Only the page title is known
+  server-side, so it is printed directly.
+
+  This exists because Google Analytics access is not available: the inbox
+  becomes the lead log.
+
+  @param {string} [context] - What the form is about, e.g. "RV pads page". Defaults to the page or post title.
+
+  @example
+  {% render 'lead-source-fields', context: 'RV pads page' %}
+{% enddoc %}
+
+{%- liquid
+  assign form_context = context
+  if form_context == blank
+    if article
+      assign form_context = article.title
+    elsif page
+      assign form_context = page.title
+    elsif request.page_type == 'index'
+      assign form_context = 'Homepage'
+    endif
+  endif
+-%}
+
+{%- if form_context != blank -%}
+  <input type="hidden" name="contact[Sent from]" value="{{ form_context | escape }}">
+{%- endif -%}
+<input type="hidden" name="contact[How they found us]" value="" data-lead-field="source">
+<input type="hidden" name="contact[First page seen]" value="" data-lead-field="landing">

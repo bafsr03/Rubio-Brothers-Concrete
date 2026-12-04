@@ -2,6 +2,9 @@
   Renders all global scripts, module preloads, and importmaps for the theme.
 
   @param {object} [product] - The product object, available on product pages.
+  @param {boolean} [rb_commerce] - True on shop pages (product, collection, cart, search) and in the editor.
+    The product and cart modules only load there: this is a service site, so every
+    other page skips about a dozen scripts it never uses.
 {% enddoc %}
 
 <script type="importmap">
@@ -108,11 +111,13 @@
   href="{{ 'focus.js' | asset_url }}"
   fetchpriority="low"
 >
+{%- if rb_commerce -%}
 <link
   rel="modulepreload"
   href="{{ 'recently-viewed-products.js' | asset_url }}"
   fetchpriority="low"
 >
+{%- endif -%}
 <link
   rel="modulepreload"
   href="{{ 'scrolling.js' | asset_url }}"
@@ -133,11 +138,13 @@
   type="module"
   fetchpriority="low"
 ></script>
+{%- if rb_commerce -%}
 <script
   src="{{ 'quick-add.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
 {% if settings.show_add_discount_code %}
   <script
     src="{{ 'cart-discount.js' | asset_url }}"
@@ -151,26 +158,34 @@
   type="module"
   fetchpriority="low"
 ></script>
+{%- if rb_commerce -%}
 <script
   src="{{ 'variant-picker.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
+{%- if rb_commerce -%}
 <script
   src="{{ 'product-card.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
+{%- if rb_commerce -%}
 <script
   src="{{ 'product-form.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
+{%- if rb_commerce -%}
 <script
   src="{{ 'fly-to-cart.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
 <script
   src="{{ 'accordion-custom.js' | asset_url }}"
   type="module"
@@ -181,21 +196,27 @@
   type="module"
   fetchpriority="low"
 ></script>
+{%- if rb_commerce -%}
 <script
   src="{{ 'product-price.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
+{%- if rb_commerce -%}
 <script
   src="{{ 'product-sku.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
+{%- if rb_commerce -%}
 <script
   src="{{ 'product-inventory.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
 <script
   src="{{ 'show-more.js' | asset_url }}"
   type="module"
@@ -226,36 +247,46 @@
   type="module"
   fetchpriority="low"
 ></script>
+{%- if rb_commerce -%}
 <script
   src="{{ 'component-quantity-selector.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
+{%- if rb_commerce -%}
 <script
   src="{{ 'media-gallery.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
 <script
   src="{{ 'rte-formatter.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- if rb_commerce -%}
 <script
   src="{{ 'volume-pricing.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
+{%- if rb_commerce -%}
 <script
   src="{{ 'price-per-item.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
+{%- if rb_commerce -%}
 <script
   src="{{ 'volume-pricing-info.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endif -%}
 
 {% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
   <script

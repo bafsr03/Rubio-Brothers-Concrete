@@ -31,10 +31,13 @@
       {{ block.settings.text }}
     </p>
 
-    {% if block_settings.link != blank %}
+    {%- comment -%} A link to a page that does not exist yet stays plain text (no 404 sitewide). {%- endcomment -%}
+    {%- capture announcement_link -%}{% render 'safe-page-link', url: block_settings.link %}{%- endcapture -%}
+    {%- assign announcement_link = announcement_link | strip -%}
+    {% if announcement_link != blank %}
       <a
         class="announcement-bar__link"
-        href="{{ block_settings.link }}"
+        href="{{ announcement_link }}"
       >
         <span class="visually-hidden">
           {{ block_settings.text | strip_html }}

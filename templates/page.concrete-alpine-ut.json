@@ -92,7 +92,7 @@
         "button_link": "/pages/estimate",
         "phone_label": "Call (385) 210-5983",
         "phone": "(385) 210-5983",
-        "trust_chips": "Free estimates\nLicensed & insured\n30+ years in Utah County",
+        "trust_chips": "Free estimates\nLicensed & insured\n30+ years in Utah County\nSe habla español",
         "accent_color": "#C42A20",
         "text_color": "#ffffff",
         "overlay_opacity": 55,
@@ -370,7 +370,18 @@
     "areas": {
       "type": "service-areas",
       "blocks": {
-        "a1": {
+        "a2": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/concrete-driveway-curved-american-fork-ut.jpg",
+            "image_alt": "Curved concrete driveway in American Fork, UT",
+            "title": "American Fork, UT",
+            "text": "Curved driveways, covered patios and backyard slabs.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-american-fork-ut"
+          }
+        },
+        "a3": {
           "type": "area",
           "settings": {
             "image": "shopify://shop_images/concrete-driveway-broom-finish-highland-ut.jpg",
@@ -381,7 +392,7 @@
             "link": "/pages/concrete-highland-ut"
           }
         },
-        "a2": {
+        "a4": {
           "type": "area",
           "settings": {
             "image": "shopify://shop_images/stained-concrete-patio-checkerboard-lehi-ut.jpg",
@@ -392,22 +403,47 @@
             "link": "/pages/concrete-lehi-ut"
           }
         },
-        "a3": {
+        "a5": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-patio-ashlar-slate-orem-ut.jpg",
+            "image_alt": "Ashlar slate stamped concrete patio in Orem, UT",
+            "title": "Orem, UT",
+            "text": "Stamped patios, walkways, driveways and RV pads.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-orem-ut"
+          }
+        },
+        "a6": {
           "type": "area",
           "settings": {
             "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg",
             "image_alt": "Concrete driveway in Pleasant Grove, UT",
             "title": "Pleasant Grove, UT",
-            "text": "Our home town — driveways, patios and everything between.",
+            "text": "Our home town: driveways, patios and everything between.",
             "link_label": "See our work",
             "link": "/pages/concrete-pleasant-grove-ut"
+          }
+        },
+        "a7": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-firepit-pad-wood-plank-provo-ut.jpg",
+            "image_alt": "Wood-plank stamped concrete fire pit pad in Provo, UT",
+            "title": "Provo, UT",
+            "text": "Stamped fire pit pads, patios and driveways.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-provo-ut"
           }
         }
       },
       "block_order": [
-        "a1",
         "a2",
-        "a3"
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7"
       ],
       "settings": {
         "eyebrow": "Where we pour",
@@ -415,7 +451,7 @@
         "heading_level": "h2",
         "intro": "Same crew, same standard — a short drive in any direction from Pleasant Grove.",
         "other_areas_label": "Also serving:",
-        "other_areas": "American Fork, Lindon, Orem, Provo, Cedar Hills, Saratoga Springs",
+        "other_areas": "Lindon, Cedar Hills, Saratoga Springs",
         "accent_color": "#C42A20",
         "background_color": "#f5f4f2",
         "padding-block-start": 48,
@@ -436,6 +472,65 @@
         "background_color": "#ffffff",
         "text_color": "#1a1a1a"
       }
+    },
+    "reviews": {
+      "type": "google-reviews",
+      "settings": {
+        "language": "en",
+        "eyebrow": "Google reviews",
+        "heading": "What homeowners near Alpine say",
+        "intro": "",
+        "match": "alpine,alpine",
+        "limit": 3,
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "projects": {
+      "type": "related-projects",
+      "settings": {
+        "blog_handle": "projects",
+        "filter_tag": "town-alpine",
+        "limit": 3,
+        "eyebrow": "Recent projects",
+        "heading": "Recent projects in Alpine",
+        "intro": "",
+        "card_label": "See the project",
+        "button_label": "All projects",
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "quote": {
+      "type": "contact-info",
+      "settings": {
+        "layout": "form_only",
+        "anchor_id": "quote",
+        "language": "en",
+        "eyebrow": "Free estimate",
+        "heading": "Get a free estimate in Alpine",
+        "heading_level": "h2",
+        "intro": "Send a few details and we will call you back. We usually reply within 24 hours, and photos help: text them to (385) 210-5983.",
+        "call_label": "Call (385) 210-5983",
+        "text_label": "Text us photos",
+        "form_heading": "Tell us about your project",
+        "show_project": true,
+        "project_preselect": "",
+        "message_placeholder": "What are you planning? Size, timing and town help us quote faster.",
+        "submit_label": "Get my free quote",
+        "form_microcopy": "No spam. We only use your details to answer you.",
+        "form_context": "Alpine page",
+        "success_text": "Thanks! We got your request and will call you back shortly.",
+        "show_map": false,
+        "accent_color": "#C42A20",
+        "background_color": "#f5f4f2",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
     }
   },
   "order": [
@@ -444,8 +539,11 @@
     "local",
     "services",
     "gallery",
+    "reviews",
     "faq",
+    "projects",
     "areas",
+    "quote",
     "cta"
   ]
 }

@@ -1,0 +1,401 @@
+{% comment %}
+  Google reviews: the rating and review count from Google, links to read and
+  leave reviews, and the customer quotes to feature.
+
+  Quotes live in ONE place, Theme settings › Business info › "Featured Google
+  reviews", one per line, so every page that shows this section stays in step:
+    Name | Town | tags | Quote
+  e.g. Kyle M. | Lehi | concrete-patios,patio | Quote copied from Google
+  Tags are free text (service handles, towns, words like "patio"); the "Show
+  these first" setting below lists the tags this page cares about, so the RV
+  pads page leads with RV pad reviews and the Lehi page with Lehi reviews.
+
+  Until quotes are added, the section shows what customers mention most, in
+  our own words, plus the rating and links, so it never renders empty.
+
+  No third party script: nothing here slows the page down.
+  No Review / AggregateRating markup: Google does not show stars for reviews a
+  business publishes about itself, so markup would add risk and no benefit.
+{% endcomment %}
+
+<script
+  src="{{ 'scroll-reveal.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{%- capture reviews_url -%}{% render 'google-reviews-url' %}{%- endcapture -%}
+{%- liquid
+  assign accent = section.settings.accent_color | default: '#C42A20'
+  assign is_es = false
+  if section.settings.language == 'es'
+    assign is_es = true
+  endif
+  assign reviews_url = reviews_url | strip
+  assign rating = settings.business_rating | default: '4.8'
+  assign review_count = settings.business_review_count | default: '44'
+  assign limit = section.settings.limit | default: 6
+
+  # Order the featured quotes: ones tagged for this page first, then the rest.
+  assign match_tags = section.settings.match | downcase | split: ','
+  assign matched = ''
+  assign others = ''
+  assign review_lines = settings.business_reviews | newline_to_br | split: '<br />'
+  for line in review_lines
+    assign line = line | strip
+    if line == blank
+      continue
+    endif
+    assign parts = line | split: '|'
+    if parts.size < 4
+      continue
+    endif
+    assign line_tags = parts[1] | append: ',' | append: parts[2] | downcase | remove: ' ' | prepend: ',' | append: ','
+    assign hit = false
+    for tag in match_tags
+      assign tag = tag | strip | remove: ' '
+      if tag != blank
+        assign needle = ',' | append: tag | append: ','
+        if line_tags contains needle
+          assign hit = true
+          break
+        endif
+      endif
+    endfor
+    if hit
+      assign matched = matched | append: line | append: '~~'
+    else
+      assign others = others | append: line | append: '~~'
+    endif
+  endfor
+  assign ordered = matched | append: others | split: '~~'
+-%}
+
+<div
+  class="rb-reviews section spacing-style"
+  style="
+    --rb-accent: {{ accent }};
+    {% if section.settings.background_color != blank %}--color-background: {{ section.settings.background_color }};{% endif %}
+    {% render 'spacing-style', settings: section.settings %}
+  "
+  {% if is_es %}lang="es"{% endif %}
+>
+  <div class="page-width">
+    <div class="rb-reviews__head">
+      <div class="rb-section__head rb-reviews__intro">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="rb-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="rb-section__title">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.intro != blank -%}
+          <p class="rb-section__intro">{{ section.settings.intro }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="rb-reviews__score">
+        <p class="rb-reviews__rating">
+          <span class="rb-reviews__number">{{ rating }}</span>
+          <span class="rb-reviews__stars" aria-hidden="true">★★★★★</span>
+        </p>
+        <p class="rb-reviews__count">
+          {%- if is_es -%}
+            {{ review_count }} reseñas en Google
+          {%- else -%}
+            {{ review_count }} Google reviews
+          {%- endif -%}
+        </p>
+        <a class="rb-reviews__btn" href="{{ reviews_url | escape }}" target="_blank" rel="noopener" data-reviews-link>
+          {%- if is_es -%}Leer las reseñas en Google{%- else -%}Read them on Google{%- endif -%}
+        </a>
+      </div>
+    </div>
+
+    <scroll-reveal class="rb-reviews__grid" data-reveal-stagger="70">
+      {%- assign shown = 0 -%}
+      {%- for line in ordered -%}
+        {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+        {%- assign parts = line | split: '|' -%}
+        {%- if parts.size < 4 -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign reviewer = parts[0] | strip
+          assign town = parts[1] | strip
+          assign quote = parts | slice: 3, 20 | join: '|' | strip
+          assign shown = shown | plus: 1
+        -%}
+        <figure class="rb-review-card" data-reveal>
+          <p class="rb-review-card__stars" aria-label="{% if is_es %}5 de 5 estrellas{% else %}5 out of 5 stars{% endif %}">★★★★★</p>
+          <blockquote class="rb-review-card__quote"><p>{{ quote | escape }}</p></blockquote>
+          <figcaption class="rb-review-card__who">
+            <strong>{{ reviewer | escape }}</strong>
+            {%- if town != blank -%}<span>{{ town | escape }}</span>{%- endif -%}
+            <span class="rb-review-card__source">{% if is_es %}Reseña en Google{% else %}Google review{% endif %}</span>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+
+      {%- if shown == 0 -%}
+        {%- comment -%} No quotes saved yet: what customers mention most, in our words. {%- endcomment -%}
+        {%- assign theme_lines = section.settings.themes | newline_to_br | split: '<br />' -%}
+        {%- for theme_line in theme_lines -%}
+          {%- assign theme_parts = theme_line | split: '|' -%}
+          {%- if theme_parts.size < 2 -%}{%- continue -%}{%- endif -%}
+          <div class="rb-review-card rb-review-card--theme" data-reveal>
+            <p class="rb-review-card__stars" aria-hidden="true">★★★★★</p>
+            <h3 class="rb-review-card__theme">{{ theme_parts[0] | strip }}</h3>
+            <p class="rb-review-card__summary">{{ theme_parts[1] | strip }}</p>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </scroll-reveal>
+
+    {%- if shown == 0 and section.settings.themes_note != blank -%}
+      <p class="rb-reviews__note">{{ section.settings.themes_note }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .rb-reviews {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .rb-reviews__head {
+    display: grid;
+    gap: var(--gap-lg, 1.5rem);
+    align-items: end;
+    margin-bottom: var(--gap-xl, 2rem);
+  }
+
+  @media screen and (min-width: 850px) {
+    .rb-reviews__head { grid-template-columns: 1fr auto; }
+  }
+
+  .rb-reviews__intro { margin-bottom: 0; }
+
+  .rb-reviews__score {
+    display: grid;
+    justify-items: start;
+    gap: 0.35rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-foreground) 5%, var(--color-background));
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  }
+
+  .rb-reviews__rating {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .rb-reviews__number {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .rb-reviews__stars,
+  .rb-review-card__stars {
+    color: #f5b301;
+    letter-spacing: 0.08em;
+  }
+
+  .rb-reviews__count { margin: 0; font-weight: 600; opacity: 0.8; }
+
+  .rb-reviews__btn {
+    margin-top: 0.35rem;
+    color: var(--rb-accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .rb-reviews__btn::after { content: ' →'; }
+  .rb-reviews__btn:hover { text-decoration: underline; }
+
+  .rb-reviews__grid {
+    display: grid;
+    gap: var(--gap-md, 1rem);
+    grid-template-columns: 1fr;
+  }
+
+  @media screen and (min-width: 750px) {
+    .rb-reviews__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media screen and (min-width: 990px) {
+    .rb-reviews__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .rb-review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 1.4rem 1.5rem;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background));
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  }
+
+  .rb-review-card__stars { margin: 0; font-size: 0.95rem; }
+
+  .rb-review-card__quote { margin: 0; }
+  .rb-review-card__quote p { margin: 0; line-height: 1.55; }
+
+  .rb-review-card__who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    margin-top: auto;
+    font-size: 0.875rem;
+  }
+
+  .rb-review-card__who span { opacity: 0.7; }
+  .rb-review-card__source::before { content: '· '; }
+
+  .rb-review-card__theme { margin: 0; font-size: 1.05rem; }
+  .rb-review-card__summary { margin: 0; line-height: 1.55; opacity: 0.85; }
+
+  .rb-reviews__note {
+    margin: var(--gap-md, 1rem) 0 0;
+    font-size: 0.8125rem;
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Google reviews",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Quotes come from Theme settings › Business info › Featured Google reviews, so they stay the same on every page."
+    },
+    {
+      "type": "select",
+      "id": "language",
+      "label": "Language",
+      "options": [
+        { "value": "en", "label": "English" },
+        { "value": "es", "label": "Spanish" }
+      ],
+      "default": "en"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Google reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Utah County homeowners say"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "match",
+      "label": "Show these first (tags, comma separated)",
+      "info": "e.g. rv-pads,rv or lehi. Reviews with a matching tag or town lead."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Reviews to show",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "textarea",
+      "id": "themes",
+      "label": "Shown until quotes are added (Title | text, one per line)",
+      "default": "On time and quick | Many reviews mention a fast quote, a crew that shows up when expected and a job finished on schedule.\nClean, level finish | Customers point to smooth, level slabs, protected lawns and a job site left clean.\nFair, clear pricing | Price comes up often: fair quotes and no surprises once the work starts.\nStands behind the work | When something needed a fix, customers say the crew came back and made it right."
+    },
+    {
+      "type": "text",
+      "id": "themes_note",
+      "label": "Note under the summary",
+      "default": "Summarized from our Google reviews. Read every review, good and bad, on Google."
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#C42A20"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Google reviews"
+    }
+  ]
+}
+{% endschema %}

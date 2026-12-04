@@ -18,7 +18,21 @@
           "type": "_announcement",
           "settings": {
             "text": "Refer a friend and get rewarded! Earn $300 off your next project or a $100 gift card when your referral books with us.",
-            "link": "",
+            "link": "/pages/referrals",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": "#ffffff"
+          },
+          "blocks": {}
+        },
+        "announcement_spring": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Now booking spring 2027 pours. Get a free estimate before the calendar fills.",
+            "link": "/pages/estimate",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
             "weight": "",
@@ -30,6 +44,7 @@
         }
       },
       "block_order": [
+        "announcement_spring",
         "announcement_BxgCk9"
       ],
       "name": "t:names.announcement_bar",

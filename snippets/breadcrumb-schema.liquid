@@ -25,12 +25,24 @@
       # when a service is added or renamed.
       assign parent_name = ''
       assign parent_url = ''
+      # Services may be grouped (Services › Patios, walkways & steps › Walkways),
+      # so look one level deeper too; the crumb is always the top-level item.
       for link in linklists.main-menu.links
         if link.links.size > 0
           for child in link.links
             if child.url == page.url
               assign parent_name = link.title
               assign parent_url = link.url
+              break
+            endif
+            for grandchild in child.links
+              if grandchild.url == page.url
+                assign parent_name = link.title
+                assign parent_url = link.url
+                break
+              endif
+            endfor
+            if parent_name != blank
               break
             endif
           endfor

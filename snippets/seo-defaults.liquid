@@ -20,6 +20,17 @@
     assign handle = page.handle
   endif
 
+  if request.page_type == 'blog'
+    case blog.handle
+      when 'projects'
+        assign title = 'Concrete Projects in Utah County | Rubio Brothers Concrete'
+        assign description = 'Real driveways, patios, steps and stamped concrete we poured in Pleasant Grove, Lehi, Orem, Provo and across Utah County, with photos of each job.'
+      when 'guides'
+        assign title = 'Concrete Guides for Utah Homeowners | Rubio Brothers Concrete'
+        assign description = 'Plain answers from a Utah County concrete crew: what drives the cost of a driveway, stamped concrete or pavers, and when to schedule a pour.'
+    endcase
+  endif
+
   if request.page_type == 'index'
     assign title = 'Concrete Contractor Utah County | Rubio Brothers Concrete'
     assign description = 'Family-run concrete contractor in Pleasant Grove, UT. Driveways, patios, RV pads and stamped concrete across Utah County. 30+ years. Free estimates.'
@@ -50,6 +61,30 @@
       assign description = 'Stamped patios, walkways, driveways and RV pads in Orem, UT, poured by a local family crew with 30+ years of experience. Free estimates.'
     when 'concrete-american-fork-ut'
       assign description = 'Concrete driveways, covered patios and backyard slabs in American Fork, UT by a local family crew with 30+ years of experience. Free estimates.'
+    when 'concrete-provo-ut'
+      assign title = 'Concrete Contractor in Provo, UT | Rubio Brothers Concrete'
+      assign description = 'Stamped fire pit pads, patios, driveways and RV pads in Provo, UT, poured by a family crew from Pleasant Grove with 30+ years. Free estimates.'
+    when 'concrete-steps'
+      assign title = 'Concrete Steps & Stairs in Utah County | Rubio Brothers Concrete'
+      assign description = 'Front steps, porch stairs, backyard steps and basement entrances poured solid and safe by a Pleasant Grove family crew. Free estimates in Utah County.'
+    when 'concrete-repair'
+      assign title = 'Concrete Repair in Utah County | Rubio Brothers Concrete'
+      assign description = 'Cracked, sunken or spalling concrete? We tell you honestly whether to repair or replace, then fix it. Pleasant Grove crew serving Utah County.'
+    when 'concrete-sealing'
+      assign title = 'Concrete Sealing in Utah County | Rubio Brothers Concrete'
+      assign description = 'Seal driveways, patios and stamped concrete against Utah freeze thaw, de-icing salt and stains. Local crew from Pleasant Grove. Free estimates.'
+    when 'concrete-foundations'
+      assign title = 'Concrete Foundations, Footings & Slabs | Rubio Brothers Concrete'
+      assign description = 'Footings, foundation walls, basement and garage slabs and shop floors poured by a Utah County crew with 30+ years of experience. Free estimates.'
+    when 'commercial-concrete'
+      assign title = 'Commercial Concrete & Curb and Gutter Utah | Rubio Brothers Concrete'
+      assign description = 'Curb and gutter, sidewalks, flatwork and slabs for builders, HOAs and businesses across Utah County. Reliable crew from Pleasant Grove.'
+    when 'concreto-en-utah-county'
+      assign title = 'Contratista de Concreto en Utah County | Rubio Brothers Concrete'
+      assign description = 'Entradas, patios, RV pads y concreto estampado en Pleasant Grove, Lehi, Orem, Provo y todo Utah County. Hablamos español. Presupuesto gratis.'
+    when 'referrals'
+      assign title = 'Refer a Friend, Get Rewarded | Rubio Brothers Concrete'
+      assign description = 'Send a friend our way. When they book their concrete project, you get $300 off your next project or a $100 gift card.'
   endcase
 
   if field == 'title'

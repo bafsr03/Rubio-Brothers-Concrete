@@ -101,9 +101,41 @@
         "padding-block-start": 0,
         "padding-block-end": 48
       }
+    },
+    "reviews": {
+      "type": "google-reviews",
+      "settings": {
+        "language": "en",
+        "eyebrow": "Google reviews",
+        "heading": "What Utah County homeowners say",
+        "intro": "",
+        "match": "",
+        "limit": 3,
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "eyebrow": "Free, no-pressure quotes",
+        "heading": "Get a free estimate",
+        "text": "Tell us about your project and we will price it after a quick site visit, at no cost.",
+        "button_label": "Get a free estimate",
+        "button_link": "/pages/estimate",
+        "phone_label": "Call (385) 210-5983",
+        "phone": "(385) 210-5983",
+        "accent_color": "#C42A20",
+        "background_color": "#ffffff",
+        "text_color": "#1a1a1a"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "reviews",
+    "cta"
   ]
 }

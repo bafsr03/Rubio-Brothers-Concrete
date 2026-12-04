@@ -19,7 +19,7 @@
         "button_link": "/pages/estimate",
         "phone_label": "Call (385) 210-5983",
         "phone": "(385) 210-5983",
-        "trust_chips": "Free estimates\n4.8★ from 40+ customers\nLocally owned",
+        "trust_chips": "Free estimates\n4.8★ on Google\nSe habla español",
         "accent_color": "#c42a20",
         "text_color": "#ffffff",
         "overlay_opacity": 50,
@@ -87,10 +87,10 @@
           "type": "service",
           "settings": {
             "image": "shopify://shop_images/concrete-slab-base-prep-rebar-utah-county.jpg",
-            "title": "Excavation & prep",
-            "text": "Grading, forming and base prep done right so your pour lasts decades.",
-            "link_label": "See all services",
-            "link": "/pages/services"
+            "title": "Repair & sealing",
+            "text": "Cracked or worn concrete repaired where it can be saved, then sealed against Utah winters.",
+            "link_label": "See concrete repair",
+            "link": "/pages/concrete-repair"
           }
         }
       },
@@ -129,10 +129,10 @@
         "st2": {
           "type": "stat",
           "settings": {
-            "value": "40",
+            "value": "44",
             "prefix": "",
-            "suffix": "+",
-            "label": "Happy customers"
+            "suffix": "",
+            "label": "Google reviews"
           }
         },
         "st3": {
@@ -147,10 +147,10 @@
         "st4": {
           "type": "stat",
           "settings": {
-            "value": "100",
+            "value": "8",
             "prefix": "",
-            "suffix": "%",
-            "label": "Satisfaction focus"
+            "suffix": "+",
+            "label": "Utah County towns served"
           }
         }
       },
@@ -310,78 +310,6 @@
         "padding-block-end": 48,
         "padding-inline-start": 0,
         "padding-inline-end": 0
-      }
-    },
-    "showcase": {
-      "type": "section",
-      "blocks": {
-        "compare": {
-          "type": "comparison-slider",
-          "settings": {
-            "before_image": "shopify://shop_images/before.png",
-            "after_image": "shopify://shop_images/481265356_1112791133981735_8211170253326087886_n.jpg",
-            "slider_style": "horizontal",
-            "show_text": true,
-            "before_text": "Before",
-            "after_text": "After",
-            "text_preset": "",
-            "text_position_horizontal": "start",
-            "text_position_vertical": "start",
-            "text_background": false,
-            "text_background_color": "{{ settings.color_palette.background }}",
-            "text_corner_radius": 0,
-            "text_color": "{{ settings.color_palette.foreground }}",
-            "image_ratio": "landscape",
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "slider_bg_color": "",
-            "slider_handle_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "compare"
-      ],
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 32,
-        "padding-block-end": 32
       }
     },
     "reels": {
@@ -568,7 +496,7 @@
           "type": "qa",
           "settings": {
             "question": "What areas do you serve?",
-            "answer": "<p>We serve Pleasant Grove and the surrounding Utah County communities — Alpine, Highland, Lehi, American Fork, Lindon, Orem, Provo and nearby areas.</p>"
+            "answer": "<p>We serve Pleasant Grove and the surrounding Utah County communities: <a href=\"/pages/concrete-alpine-ut\">Alpine</a>, <a href=\"/pages/concrete-highland-ut\">Highland</a>, <a href=\"/pages/concrete-lehi-ut\">Lehi</a>, <a href=\"/pages/concrete-american-fork-ut\">American Fork</a>, Lindon, <a href=\"/pages/concrete-orem-ut\">Orem</a>, Provo and nearby areas.</p>"
           }
         },
         "q3": {
@@ -591,6 +519,13 @@
             "question": "Do you remove old concrete?",
             "answer": "<p>Absolutely. We handle full tear-out, excavation and haul-away, then repour — no mess left behind.</p>"
           }
+        },
+        "q_winter": {
+          "type": "qa",
+          "settings": {
+            "question": "Can you pour concrete in the winter?",
+            "answer": "<p>Concrete has to stay above freezing while it cures, so in Utah County most pours run from spring through fall. Winter is the best time to get your free estimate and a spot on the spring schedule before it fills.</p>"
+          }
         }
       },
       "block_order": [
@@ -598,7 +533,8 @@
         "q2",
         "q3",
         "q4",
-        "q5"
+        "q5",
+        "q_winter"
       ],
       "settings": {
         "eyebrow": "FAQ",
@@ -647,6 +583,17 @@
         "a2": {
           "type": "area",
           "settings": {
+            "image": "shopify://shop_images/concrete-driveway-curved-american-fork-ut.jpg",
+            "image_alt": "Curved concrete driveway in American Fork, UT",
+            "title": "American Fork, UT",
+            "text": "Curved driveways, covered patios and backyard slabs.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-american-fork-ut"
+          }
+        },
+        "a3": {
+          "type": "area",
+          "settings": {
             "image": "shopify://shop_images/concrete-driveway-broom-finish-highland-ut.jpg",
             "image_alt": "Concrete driveway in Highland, UT",
             "title": "Highland, UT",
@@ -655,7 +602,7 @@
             "link": "/pages/concrete-highland-ut"
           }
         },
-        "a3": {
+        "a4": {
           "type": "area",
           "settings": {
             "image": "shopify://shop_images/stained-concrete-patio-checkerboard-lehi-ut.jpg",
@@ -666,15 +613,37 @@
             "link": "/pages/concrete-lehi-ut"
           }
         },
-        "a4": {
+        "a5": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-patio-ashlar-slate-orem-ut.jpg",
+            "image_alt": "Ashlar slate stamped concrete patio in Orem, UT",
+            "title": "Orem, UT",
+            "text": "Stamped patios, walkways, driveways and RV pads.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-orem-ut"
+          }
+        },
+        "a6": {
           "type": "area",
           "settings": {
             "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg",
             "image_alt": "Concrete driveway in Pleasant Grove, UT",
             "title": "Pleasant Grove, UT",
-            "text": "Our home town — driveways, patios and everything between.",
+            "text": "Our home town: driveways, patios and everything between.",
             "link_label": "See our work",
             "link": "/pages/concrete-pleasant-grove-ut"
+          }
+        },
+        "a7": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-firepit-pad-wood-plank-provo-ut.jpg",
+            "image_alt": "Wood-plank stamped concrete fire pit pad in Provo, UT",
+            "title": "Provo, UT",
+            "text": "Stamped fire pit pads, patios and driveways.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-provo-ut"
           }
         }
       },
@@ -682,7 +651,10 @@
         "a1",
         "a2",
         "a3",
-        "a4"
+        "a4",
+        "a5",
+        "a6",
+        "a7"
       ],
       "settings": {
         "eyebrow": "Where we pour",
@@ -690,11 +662,43 @@
         "heading_level": "h2",
         "intro": "We're based in Pleasant Grove and pour across the north end of the county. Pick your town to see the work we have done nearby.",
         "other_areas_label": "Also serving:",
-        "other_areas": "American Fork, Lindon, Orem, Provo, Cedar Hills, Saratoga Springs",
+        "other_areas": "Lindon, Cedar Hills, Saratoga Springs",
         "accent_color": "#C42A20",
         "background_color": "#f5f4f2",
         "padding-block-start": 64,
         "padding-block-end": 64
+      }
+    },
+    "projects": {
+      "type": "related-projects",
+      "settings": {
+        "blog_handle": "projects",
+        "filter_tag": "",
+        "limit": 3,
+        "eyebrow": "Projects",
+        "heading": "Recent project write ups",
+        "intro": "",
+        "card_label": "See the project",
+        "button_label": "All projects",
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "reviews": {
+      "type": "google-reviews",
+      "settings": {
+        "language": "en",
+        "eyebrow": "Google reviews",
+        "heading": "What Utah County homeowners say",
+        "intro": "",
+        "match": "",
+        "limit": 6,
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
       }
     }
   },
@@ -703,7 +707,8 @@
     "services",
     "stats",
     "gallery",
-    "showcase",
+    "projects",
+    "reviews",
     "reels",
     "process",
     "estimator",

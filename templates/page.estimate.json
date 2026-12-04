@@ -24,9 +24,18 @@
         "padding-block-end": 64
       },
       "blocks": {
-        "calc": { "type": "estimator", "settings": { "heading_level": "h1", "heading": "Concrete cost calculator for Utah County", "accent_color": "#C42A20" } }
+        "calc": {
+          "type": "estimator",
+          "settings": {
+            "heading_level": "h1",
+            "heading": "Concrete cost calculator for Utah County",
+            "accent_color": "#C42A20"
+          }
+        }
       },
-      "block_order": ["calc"]
+      "block_order": [
+        "calc"
+      ]
     },
     "cta": {
       "type": "cta-band",
@@ -41,7 +50,27 @@
         "background_color": "#ffffff",
         "text_color": "#1a1a1a"
       }
+    },
+    "reviews": {
+      "type": "google-reviews",
+      "settings": {
+        "language": "en",
+        "eyebrow": "Google reviews",
+        "heading": "What Utah County homeowners say",
+        "intro": "",
+        "match": "",
+        "limit": 3,
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
     }
   },
-  "order": ["intro", "estimator", "cta"]
+  "order": [
+    "intro",
+    "estimator",
+    "reviews",
+    "cta"
+  ]
 }

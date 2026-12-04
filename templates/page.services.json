@@ -22,8 +22,9 @@
         "eyebrow": "Our services",
         "heading": "Concrete services in Utah County",
         "heading_level": "h1",
-        "intro": "Residential and commercial concrete across Utah County — from a single shed pad to a full driveway tear-out and repour. Every service below has its own page with photos, pricing guidance and answers to the questions we get asked most.",
-        "accent_color": "#C42A20"
+        "intro": "Residential and commercial concrete across Utah County, from a single shed pad to a full driveway tear-out and repour. Every service below has its own page with photos where we have them, what affects the price and answers to the questions we get asked most.",
+        "accent_color": "#C42A20",
+        "show_placeholder": false
       },
       "blocks": {
         "s1": {
@@ -125,6 +126,54 @@
             "link_label": "View service",
             "link": "/pages/sport-courts"
           }
+        },
+        "n1": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/colored-concrete-stairs-charcoal-pleasant-grove-ut.jpg",
+            "title": "Steps & stairs",
+            "text": "Front steps, porch stairs, backyard steps and basement entrances, poured solid and safe.",
+            "link_label": "View service",
+            "link": "/pages/concrete-steps"
+          }
+        },
+        "n2": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/concrete-foundation-slab-pour-basement-utah-county.jpg",
+            "title": "Foundations & slabs",
+            "text": "Footings, foundation walls, basement and garage slabs and shop floors.",
+            "link_label": "View service",
+            "link": "/pages/concrete-foundations"
+          }
+        },
+        "n3": {
+          "type": "service",
+          "settings": {
+            "title": "Concrete repair",
+            "text": "Cracked, sunken or flaking concrete assessed honestly: repair what can be saved, replace what cannot.",
+            "link_label": "View service",
+            "link": "/pages/concrete-repair"
+          }
+        },
+        "n4": {
+          "type": "service",
+          "settings": {
+            "title": "Concrete sealing",
+            "text": "Sealer that protects driveways, patios and stamped finishes from freeze thaw and road salt.",
+            "link_label": "View service",
+            "link": "/pages/concrete-sealing"
+          }
+        },
+        "n5": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/curved-concrete-curb-walkway-forming-rebar-utah-county.jpg",
+            "title": "Commercial & curb and gutter",
+            "text": "Curb and gutter, sidewalks and flatwork for builders, HOAs and businesses.",
+            "link_label": "View service",
+            "link": "/pages/commercial-concrete"
+          }
         }
       },
       "block_order": [
@@ -137,7 +186,12 @@
         "s7",
         "s8",
         "s9",
-        "s10"
+        "s10",
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5"
       ]
     },
     "process": {
@@ -199,7 +253,7 @@
           "type": "qa",
           "settings": {
             "question": "What areas do you serve?",
-            "answer": "<p>We serve Pleasant Grove and the surrounding Utah County communities — Lindon, Orem, American Fork, Lehi, Provo and nearby areas.</p>"
+            "answer": "<p>We serve Pleasant Grove and the surrounding Utah County communities: Lindon, <a href=\"/pages/concrete-orem-ut\">Orem</a>, <a href=\"/pages/concrete-american-fork-ut\">American Fork</a>, <a href=\"/pages/concrete-lehi-ut\">Lehi</a>, <a href=\"/pages/concrete-highland-ut\">Highland</a>, <a href=\"/pages/concrete-alpine-ut\">Alpine</a>, Provo and nearby areas.</p>"
           }
         },
         "q3": {
@@ -261,6 +315,17 @@
         "a2": {
           "type": "area",
           "settings": {
+            "image": "shopify://shop_images/concrete-driveway-curved-american-fork-ut.jpg",
+            "image_alt": "Curved concrete driveway in American Fork, UT",
+            "title": "American Fork, UT",
+            "text": "Curved driveways, covered patios and backyard slabs.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-american-fork-ut"
+          }
+        },
+        "a3": {
+          "type": "area",
+          "settings": {
             "image": "shopify://shop_images/concrete-driveway-broom-finish-highland-ut.jpg",
             "image_alt": "Concrete driveway in Highland, UT",
             "title": "Highland, UT",
@@ -269,7 +334,7 @@
             "link": "/pages/concrete-highland-ut"
           }
         },
-        "a3": {
+        "a4": {
           "type": "area",
           "settings": {
             "image": "shopify://shop_images/stained-concrete-patio-checkerboard-lehi-ut.jpg",
@@ -280,15 +345,37 @@
             "link": "/pages/concrete-lehi-ut"
           }
         },
-        "a4": {
+        "a5": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-patio-ashlar-slate-orem-ut.jpg",
+            "image_alt": "Ashlar slate stamped concrete patio in Orem, UT",
+            "title": "Orem, UT",
+            "text": "Stamped patios, walkways, driveways and RV pads.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-orem-ut"
+          }
+        },
+        "a6": {
           "type": "area",
           "settings": {
             "image": "shopify://shop_images/concrete-driveway-broom-finish-pleasant-grove-ut.jpg",
             "image_alt": "Concrete driveway in Pleasant Grove, UT",
             "title": "Pleasant Grove, UT",
-            "text": "Our home town — driveways, patios and everything between.",
+            "text": "Our home town: driveways, patios and everything between.",
             "link_label": "See our work",
-            "link": "/pages/gallery"
+            "link": "/pages/concrete-pleasant-grove-ut"
+          }
+        },
+        "a7": {
+          "type": "area",
+          "settings": {
+            "image": "shopify://shop_images/stamped-concrete-firepit-pad-wood-plank-provo-ut.jpg",
+            "image_alt": "Wood-plank stamped concrete fire pit pad in Provo, UT",
+            "title": "Provo, UT",
+            "text": "Stamped fire pit pads, patios and driveways.",
+            "link_label": "See our work",
+            "link": "/pages/concrete-provo-ut"
           }
         }
       },
@@ -296,7 +383,10 @@
         "a1",
         "a2",
         "a3",
-        "a4"
+        "a4",
+        "a5",
+        "a6",
+        "a7"
       ],
       "settings": {
         "eyebrow": "Where we pour",
@@ -304,11 +394,26 @@
         "heading_level": "h2",
         "intro": "Every service on this page is available across northern Utah County. Pick your town to see local jobs and what they usually involve.",
         "other_areas_label": "Also serving:",
-        "other_areas": "American Fork, Lindon, Orem, Provo, Cedar Hills, Saratoga Springs",
+        "other_areas": "Lindon, Cedar Hills, Saratoga Springs",
         "accent_color": "#C42A20",
         "background_color": "#f5f4f2",
         "padding-block-start": 64,
         "padding-block-end": 64
+      }
+    },
+    "reviews": {
+      "type": "google-reviews",
+      "settings": {
+        "language": "en",
+        "eyebrow": "Google reviews",
+        "heading": "What Utah County homeowners say",
+        "intro": "",
+        "match": "",
+        "limit": 6,
+        "accent_color": "#C42A20",
+        "background_color": "",
+        "padding-block-start": 56,
+        "padding-block-end": 56
       }
     }
   },
@@ -317,6 +422,7 @@
     "services",
     "process",
     "areas",
+    "reviews",
     "faq",
     "cta"
   ]
