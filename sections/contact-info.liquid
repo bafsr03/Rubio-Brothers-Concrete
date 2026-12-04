@@ -157,10 +157,10 @@
               <label class="visually-hidden" for="{{ section.id }}-project">{{ project_label }}</label>
               <select id="{{ section.id }}-project" class="rb-contact__input rb-contact__select" name="contact[Project type]">
                 <option value="">{{ project_label }}</option>
-                {%- for option in project_options -%}
-                  {%- assign option = option | strip -%}
-                  {%- if option != blank -%}
-                    <option value="{{ option | escape }}"{% if option == section.settings.project_preselect %} selected{% endif %}>{{ option }}</option>
+                {%- for raw_option in project_options -%}
+                  {%- assign project_option = raw_option | strip -%}
+                  {%- if project_option != blank -%}
+                    <option value="{{ project_option | escape }}"{% if project_option == section.settings.project_preselect %} selected{% endif %}>{{ project_option }}</option>
                   {%- endif -%}
                 {%- endfor -%}
               </select>

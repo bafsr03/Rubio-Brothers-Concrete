@@ -127,11 +127,15 @@
           -%}
           <li><a href="/pages/about">About us</a></li>
           <li><a href="/pages/gallery">Project gallery</a></li>
-          {%- if projects_blog.articles_count > 0 -%}
-            <li><a href="{{ projects_blog.url }}">Recent projects</a></li>
+          {%- if projects_blog.handle != blank -%}
+            {%- if projects_blog.articles_count > 0 -%}
+              <li><a href="{{ projects_blog.url }}">Recent projects</a></li>
+            {%- endif -%}
           {%- endif -%}
-          {%- if guides_blog.articles_count > 0 -%}
-            <li><a href="{{ guides_blog.url }}">Concrete guides</a></li>
+          {%- if guides_blog.handle != blank -%}
+            {%- if guides_blog.articles_count > 0 -%}
+              <li><a href="{{ guides_blog.url }}">Concrete guides</a></li>
+            {%- endif -%}
           {%- endif -%}
           {%- if referrals_page.handle != blank -%}
             <li><a href="{{ referrals_page.url }}">Refer a friend</a></li>
