@@ -43,13 +43,19 @@
         <figure class="rb-reels__item" data-reveal {{ block.shopify_attributes }}>
           <div class="rb-reels__frame">
             {%- if reel_src != blank -%}
+              {%- comment -%}
+                No autoplay attribute: it makes the browser download the whole clip on
+                page load, even below the fold. The clip loads and plays only once it
+                scrolls into view (script below), and stays a still poster for anyone
+                who prefers reduced motion.
+              {%- endcomment -%}
               <video
                 class="rb-reels__video"
-                autoplay
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="none"
+                data-rb-autoplay
                 {% if block.settings.poster != blank %}poster="{{ block.settings.poster | image_url: width: 600 }}"{% endif %}
               >
                 <source src="{{ reel_src }}" type="video/mp4">
@@ -87,6 +93,28 @@
     {%- endif -%}
   </div>
 </div>
+
+<script type="module">
+  const reels = document.querySelectorAll('video[data-rb-autoplay]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    reels.forEach((video) => video.setAttribute('controls', ''));
+  } else if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!(target instanceof HTMLVideoElement)) return;
+          if (isIntersecting) target.play().catch(() => target.setAttribute('controls', ''));
+          else target.pause();
+        });
+      },
+      { rootMargin: '200px 0px' }
+    );
+    reels.forEach((video) => observer.observe(video));
+  } else {
+    reels.forEach((video) => video.play().catch(() => {}));
+  }
+</script>
 
 {% stylesheet %}
   .rb-reels { background: var(--color-background); color: var(--color-foreground); }

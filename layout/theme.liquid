@@ -3,7 +3,7 @@
   {% if request.design_mode %}
     class="shopify-design-mode"
   {% endif %}
-  lang="{{ request.locale.iso_code }}"
+  lang="{% if template.suffix == 'concreto-en-utah-county' %}es{% else %}{{ request.locale.iso_code }}{% endif %}"
 >
   <head>
     {%- comment -%}
@@ -63,13 +63,25 @@
       {%- endif -%}
     {%- endfor -%}
 
+    {%- liquid
+      # Shop pages (and the theme editor) get the product and cart scripts and drawers;
+      # every other page of this service site skips them. See snippets/scripts.liquid.
+      assign rb_commerce = false
+      case request.page_type
+        when 'product', 'collection', 'list-collections', 'cart', 'search', 'gift_card'
+          assign rb_commerce = true
+      endcase
+      if request.page_type contains 'customers' or request.design_mode
+        assign rb_commerce = true
+      endif
+    -%}
     {%- render 'meta-tags' -%}
     {%- render 'local-business-schema' -%}
     {%- render 'website-schema' -%}
     {%- render 'breadcrumb-schema' -%}
     {%- render 'stylesheets' -%}
     {%- render 'fonts' -%}
-    {%- render 'scripts' -%}
+    {%- render 'scripts', rb_commerce: rb_commerce -%}
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-palette' -%}
 
@@ -181,13 +193,17 @@
       </footer>
     </div>
 
-    {% render 'cart-drawer', render_wrapper: true %}
+    {% if rb_commerce %}
+      {% render 'cart-drawer', render_wrapper: true %}
+    {% endif %}
     {% render 'theme-drawer' %}
 
-    {% render 'search-modal' %}
+    {% if rb_commerce %}
+      {% render 'search-modal' %}
 
-    {% if settings.quick_add or settings.mobile_quick_add %}
-      {% render 'quick-add-modal' %}
+      {% if settings.quick_add or settings.mobile_quick_add %}
+        {% render 'quick-add-modal' %}
+      {% endif %}
     {% endif %}
   </body>
 </html>
