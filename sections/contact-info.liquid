@@ -3,6 +3,11 @@
   brand-styled native contact form. Details pull from the "Business info" theme
   settings; the form uses Shopify's {% form 'contact' %} so submissions email the
   store owner.
+
+  Layout "Form only" drops the business details and map so the same form can
+  sit at the bottom of a service, town or Spanish page: visitors ask for a
+  quote without leaving the page they are reading. Every form also carries
+  hidden lead-source fields (snippets/lead-source-fields.liquid).
 {% endcomment %}
 
 <script
@@ -38,10 +43,16 @@
   endif
 
   assign form_id = section.id | prepend: 'ContactInfoForm-'
+  assign form_only = false
+  if section.settings.layout == 'form_only'
+    assign form_only = true
+  endif
+  assign project_options = section.settings.project_options | newline_to_br | split: '<br />'
 -%}
 
 <div
-  class="rb-contact section spacing-style"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  class="rb-contact{% if form_only %} rb-contact--form-only{% endif %} section spacing-style"
   style="
     --rb-accent: {{ accent }};
     {% if section.settings.background_color != blank %}--color-background: {{ section.settings.background_color }};{% endif %}
@@ -61,6 +72,7 @@
           <p class="rb-contact__intro">{{ section.settings.intro }}</p>
         {%- endif -%}
 
+        {%- unless form_only -%}
         <ul class="rb-contact__list">
           {%- if biz_phone != blank -%}
             <li class="rb-contact__item">
@@ -97,8 +109,15 @@
           {%- endif -%}
         </ul>
 
+        {%- endunless -%}
+
         {%- if biz_phone != blank -%}
-          <a class="rb-contact__cta" href="tel:{{ tel }}">{{ section.settings.call_label | default: 'Call now' }}</a>
+          <div class="rb-contact__actions">
+            <a class="rb-contact__cta" href="tel:{{ tel }}">{{ section.settings.call_label | default: 'Call now' }}</a>
+            {%- if form_only and section.settings.text_label != blank -%}
+              <a class="rb-contact__cta rb-contact__cta--ghost" href="sms:{{ tel }}">{{ section.settings.text_label }}</a>
+            {%- endif -%}
+          </div>
         {%- endif -%}
       </div>
 
@@ -119,24 +138,46 @@
                 {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
               </div>
             {%- endif -%}
+            {%- liquid
+              assign name_label = section.settings.name_placeholder | default: 'Name'
+              assign phone_label = section.settings.phone_placeholder | default: 'Phone'
+              assign email_label = section.settings.email_placeholder | default: 'Email'
+            -%}
+            {% render 'lead-source-fields', context: section.settings.form_context %}
             <div class="rb-contact__row">
-              <label class="visually-hidden" for="{{ section.id }}-name">Name</label>
-              <input id="{{ section.id }}-name" class="rb-contact__input" type="text" name="contact[name]" autocomplete="name" placeholder="Name" required value="{% if customer %}{{ customer.name }}{% endif %}">
-              <label class="visually-hidden" for="{{ section.id }}-phone">Phone</label>
-              <input id="{{ section.id }}-phone" class="rb-contact__input" type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="Phone" required value="{% if customer %}{{ customer.phone }}{% endif %}">
+              <label class="visually-hidden" for="{{ section.id }}-name">{{ name_label }}</label>
+              <input id="{{ section.id }}-name" class="rb-contact__input" type="text" name="contact[name]" autocomplete="name" placeholder="{{ name_label }}" required value="{% if customer %}{{ customer.name }}{% endif %}">
+              <label class="visually-hidden" for="{{ section.id }}-phone">{{ phone_label }}</label>
+              <input id="{{ section.id }}-phone" class="rb-contact__input" type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="{{ phone_label }}" required value="{% if customer %}{{ customer.phone }}{% endif %}">
             </div>
-            <label class="visually-hidden" for="{{ section.id }}-email">Email</label>
-            <input id="{{ section.id }}-email" class="rb-contact__input" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required placeholder="Email" value="{% if customer %}{{ customer.email }}{% endif %}">
-            <label class="visually-hidden" for="{{ section.id }}-body">Comment</label>
+            <label class="visually-hidden" for="{{ section.id }}-email">{{ email_label }}</label>
+            <input id="{{ section.id }}-email" class="rb-contact__input" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required placeholder="{{ email_label }}" value="{% if customer %}{{ customer.email }}{% endif %}">
+            {%- if section.settings.show_project and project_options.size > 0 -%}
+              {%- assign project_label = section.settings.project_label | default: 'Project (optional)' -%}
+              <label class="visually-hidden" for="{{ section.id }}-project">{{ project_label }}</label>
+              <select id="{{ section.id }}-project" class="rb-contact__input rb-contact__select" name="contact[Project type]">
+                <option value="">{{ project_label }}</option>
+                {%- for option in project_options -%}
+                  {%- assign option = option | strip -%}
+                  {%- if option != blank -%}
+                    <option value="{{ option | escape }}"{% if option == section.settings.project_preselect %} selected{% endif %}>{{ option }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+            {%- endif -%}
+            <label class="visually-hidden" for="{{ section.id }}-body">{{ section.settings.message_placeholder }}</label>
             <textarea id="{{ section.id }}-body" class="rb-contact__input rb-contact__textarea" name="contact[body]" rows="4" placeholder="{{ section.settings.message_placeholder }}"></textarea>
             <button type="submit" class="rb-contact__submit">{{ section.settings.submit_label }}</button>
-            {% render 'lead-trust' %}
+            {%- if section.settings.form_microcopy != blank -%}
+              <p class="rb-contact__microcopy">{{ section.settings.form_microcopy }}</p>
+            {%- endif -%}
+            {% render 'lead-trust', lang: section.settings.language %}
           {%- endif -%}
         {%- endform -%}
       </div>
     </scroll-reveal>
 
-    {%- if section.settings.show_map -%}
+    {%- if section.settings.show_map and form_only == false -%}
       <div class="rb-contact__map" data-reveal>
         <iframe
           title="{{ biz_name | escape }} location map"
@@ -296,6 +337,37 @@
     font-weight: 600;
   }
 
+  .rb-contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-sm);
+  }
+
+  .rb-contact__cta--ghost {
+    background: transparent;
+    color: inherit;
+    border: 2px solid currentColor;
+  }
+
+  .rb-contact--form-only .rb-contact__intro {
+    margin-bottom: var(--gap-md);
+  }
+
+  .rb-contact__select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 1.15rem) 50%, calc(100% - 0.8rem) 50%;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+    padding-right: 2.25rem;
+  }
+
+  .rb-contact__microcopy {
+    margin: 0;
+    font-size: 0.8125rem;
+    opacity: 0.75;
+  }
+
   .rb-contact__map {
     margin-top: var(--gap-xl);
     border-radius: 16px;
@@ -317,6 +389,33 @@
   "tag": "section",
   "class": "section-wrapper",
   "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "info": "Form only hides the address, hours and map so the form can close out a service or town page.",
+      "options": [
+        { "value": "full", "label": "Details, form and map" },
+        { "value": "form_only", "label": "Form only" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor (for links like #quote)",
+      "info": "Lets a button elsewhere on the page jump straight to this form."
+    },
+    {
+      "type": "select",
+      "id": "language",
+      "label": "Trust line language",
+      "options": [
+        { "value": "en", "label": "English" },
+        { "value": "es", "label": "Spanish" }
+      ],
+      "default": "en"
+    },
     {
       "type": "text",
       "id": "eyebrow",
@@ -370,6 +469,48 @@
     },
     {
       "type": "text",
+      "id": "name_placeholder",
+      "label": "Name placeholder",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "phone_placeholder",
+      "label": "Phone placeholder",
+      "default": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Email"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_project",
+      "label": "Ask for the project type",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "project_label",
+      "label": "Project type label",
+      "default": "Project (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "project_options",
+      "label": "Project types (one per line)",
+      "default": "Driveway\nRV pad\nPatio\nStamped or decorative patio\nWalkway\nSteps or stairs\nHot tub pad\nShed pad\nRetaining wall\nSport court\nFoundation or slab\nRepair or sealing\nCommercial or curb and gutter\nSomething else"
+    },
+    {
+      "type": "text",
+      "id": "project_preselect",
+      "label": "Preselected project type",
+      "info": "Must match a line above exactly, e.g. RV pad on the RV pads page."
+    },
+    {
+      "type": "text",
       "id": "message_placeholder",
       "label": "Message placeholder",
       "default": "Tell us about your project…"
@@ -379,6 +520,23 @@
       "id": "submit_label",
       "label": "Submit label",
       "default": "Send message"
+    },
+    {
+      "type": "text",
+      "id": "form_microcopy",
+      "label": "Note under the button"
+    },
+    {
+      "type": "text",
+      "id": "form_context",
+      "label": "Lead email label",
+      "info": "Shown in the lead email as Sent from. Leave blank to use the page title."
+    },
+    {
+      "type": "text",
+      "id": "text_label",
+      "label": "Text button label (form only layout)",
+      "default": "Text us photos"
     },
     {
       "type": "textarea",

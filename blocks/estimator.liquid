@@ -166,6 +166,13 @@
           <input type="hidden" name="contact[Project size]" ref="fieldSqft" value="">
           <input type="hidden" name="contact[Estimated concrete]" ref="fieldYards" value="">
           <input type="hidden" name="contact[Online rough estimate]" ref="fieldEstimate" value="">
+          {%- liquid
+            assign estimator_context = 'Estimator on the homepage'
+            if page
+              assign estimator_context = 'Estimator on ' | append: page.title
+            endif
+          -%}
+          {% render 'lead-source-fields', context: estimator_context %}
 
           {%- if form.posted_successfully? -%}
             <div class="estimator__success" data-lead-success="estimator" tabindex="-1" autofocus>
