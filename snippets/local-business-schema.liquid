@@ -45,6 +45,14 @@
     straight out of the JSON-LD. Phone and address carry the local SEO signal.
   {%- endcomment -%}
   "priceRange": "$$",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "17:00"
+    }
+  ],
   "address": {
     "@type": "PostalAddress",
     {% if settings.business_street != blank %}"streetAddress": {{ settings.business_street | json }},{% endif %}
